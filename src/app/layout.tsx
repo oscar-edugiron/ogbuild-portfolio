@@ -63,6 +63,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="es"
+      // Smooth scrolling is for in-page anchors only: Next.js switches it off while it
+      // moves to the top of a new page (Next 16 no longer does this without the attribute).
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${display.variable} ${sans.variable} ${hand.variable} ${mono.variable}`}
     >

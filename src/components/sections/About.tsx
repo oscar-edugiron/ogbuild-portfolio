@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Bus, Code2, Cpu, Dumbbell, UtensilsCrossed, type LucideIcon } from "lucide-react";
 import { site, type Interest } from "@/content/site";
 import { useLocale } from "@/i18n/LocaleProvider";
+import { PhotoTickets } from "@/components/about/PhotoTickets";
 import { Note } from "@/components/ui/Note";
 import { Rich } from "@/components/ui/Rich";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -115,7 +116,8 @@ export function About() {
               {t.about.interestsNote}
             </Note>
           </div>
-          <ul data-reveal="stagger" className="mt-10 flex flex-wrap gap-4 md:gap-5">
+          <PhotoTickets />
+          <ul data-reveal="stagger" className="mt-20 flex md:mt-28 flex-wrap gap-4 md:gap-5">
             {site.interests.map((interest, index) => {
               const Icon = icons[interest.id];
               return (

@@ -1,4 +1,5 @@
 import { Footer } from "@/components/layout/Footer";
+import { HashScroll } from "@/components/layout/HashScroll";
 import { MotionRoot } from "@/components/layout/MotionRoot";
 import { Navbar } from "@/components/layout/Navbar";
 import { RouteProgress } from "@/components/layout/RouteProgress";
@@ -15,6 +16,7 @@ export default function Home() {
   return (
     <>
       <SkipLink />
+      <HashScroll />
       <Navbar />
       <RouteProgress />
       <MotionRoot>

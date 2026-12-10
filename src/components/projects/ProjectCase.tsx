@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { featuredProjects, projectPath, type Project } from "@/content/projects";
@@ -17,6 +18,12 @@ export function ProjectCase({ slug }: { slug: string }) {
   const number = numberOf(project);
   const highlights = pick(project.highlights);
   const live = project.links.live;
+
+  // Every stop opens at its top, whichever page or scroll position the visitor came from.
+  useEffect(() => {
+    if (window.location.hash) return;
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [slug]);
 
   return (
     <>

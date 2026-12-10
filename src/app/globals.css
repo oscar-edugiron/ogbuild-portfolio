@@ -295,6 +295,19 @@
     radial-gradient(circle 10px at calc(100% - 4rem) 100%, transparent 9.5px, #000 10px) bottom / 100% 51% no-repeat;
 }
 
+/* Decorative barcode printed on the ticket stubs. */
+.barcode {
+  background-image: repeating-linear-gradient(
+    90deg,
+    currentColor 0 2px,
+    transparent 2px 4px,
+    currentColor 4px 5px,
+    transparent 5px 8px,
+    currentColor 8px 11px,
+    transparent 11px 12px
+  );
+}
+
 /* ---------- Motion ---------- */
 
 /*

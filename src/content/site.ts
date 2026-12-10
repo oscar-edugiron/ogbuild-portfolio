@@ -21,6 +21,13 @@ export type Interest = {
   note: Localized;
 };
 
+/** A photo with its story, shown as a ticket in «Fuera del código». */
+export type LifePhoto = Photo & {
+  id: string;
+  title: Localized;
+  text: Localized;
+};
+
 export const site = {
   name: "Oscar Girón",
   firstName: "Oscar",
@@ -82,6 +89,40 @@ export const site = {
       en: "Oscar Girón coding in front of two monitors",
     },
   } as Photo | null,
+
+  /** Fotos de «Fuera del código» (WebP, proporción original 4:3). */
+  lifePhotos: [
+    {
+      id: "buses",
+      src: "/assets/personal/buses.webp",
+      width: 1448,
+      height: 1086,
+      alt: {
+        es: "Bus de dos pisos amarillo y azul en un estudio oscuro",
+        en: "Yellow and blue double-decker coach in a dark studio",
+      },
+      title: { es: "Mi pasión por los buses", en: "My passion for buses" },
+      text: {
+        es: "Desde siempre me han llamado la atención los buses, sus diseños, sus colores y las rutas que conectan diferentes lugares.",
+        en: "Buses have always caught my eye: their designs, their colours and the routes that connect different places.",
+      },
+    },
+    {
+      id: "setup",
+      src: "/assets/personal/setup.webp",
+      width: 1448,
+      height: 1086,
+      alt: {
+        es: "Escritorio con dos monitores, teclado iluminado y ratón",
+        en: "Desk with two monitors, a backlit keyboard and a mouse",
+      },
+      title: { es: "Mi espacio de trabajo", en: "My workspace" },
+      text: {
+        es: "Aquí es donde las ideas toman forma. Entre dos monitores, líneas de código y muchas horas de aprendizaje.",
+        en: "This is where ideas take shape. Between two monitors, lines of code and many hours of learning.",
+      },
+    },
+  ] satisfies LifePhoto[],
 
   interests: [
     { id: "buses", label: { es: "Buses", en: "Buses" }, note: { es: "rutas y diseño", en: "routes & design" } },
