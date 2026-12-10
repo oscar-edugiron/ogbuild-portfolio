@@ -40,8 +40,7 @@ export const site = {
   country: { es: "Honduras", en: "Honduras" } satisfies Localized,
   timeZone: "America/Tegucigalpa",
 
-  // TODO(oscar): nombre de tu universidad (o null para mostrar "pendiente").
-  university: null as string | null,
+  university: "Universidad Católica de Honduras" as string | null,
 
   /** Muestra el indicador "Disponible para proyectos" en el hero. */
   availableForWork: true,

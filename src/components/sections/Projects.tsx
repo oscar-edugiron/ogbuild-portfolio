@@ -101,7 +101,7 @@ export function Projects() {
       <div
         ref={preview}
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-40 hidden aspect-[16/10] w-[30rem] overflow-hidden border-4 border-yellow bg-ash [@media(hover:hover)_and_(pointer:fine)]:block"
+        className="pointer-events-none fixed left-0 top-0 z-40 hidden aspect-[16/9] w-[30rem] overflow-hidden border-4 border-yellow bg-ash [@media(hover:hover)_and_(pointer:fine)]:block"
         style={{ transform: "scale(0)" }}
       >
         {secondaryProjects.map((project) => (
@@ -152,7 +152,7 @@ function PrimaryProject({ project }: { project: Project }) {
 
       <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-x-8">
         <div className="group relative lg:col-span-8">
-          <div data-reveal="clip" className="relative aspect-[16/10] overflow-hidden">
+          <div data-reveal="clip" className="relative aspect-[16/9] overflow-hidden">
             <div data-clip-inner className="absolute inset-0">
               <ProjectVisual
                 kind={project.kind}
@@ -267,7 +267,7 @@ function ProjectRow({ project }: { project: Project }) {
       </div>
 
       {/* Inline image for touch screens, where the floating preview is not available. */}
-      <div className="relative mt-8 aspect-[16/10] overflow-hidden [@media(hover:hover)_and_(pointer:fine)]:hidden">
+      <div className="relative mt-8 aspect-[16/9] overflow-hidden [@media(hover:hover)_and_(pointer:fine)]:hidden">
         <ProjectVisual
           kind={project.kind}
           index={number}

@@ -7,7 +7,7 @@ import type { Localized } from "@/i18n/config";
  * - `slug` único y en kebab-case.
  * - `primary: true` lo muestra como proyecto principal a gran tamaño (solo uno).
  * - `image` opcional: sin imagen se dibuja un placeholder según `kind`.
- *   Guarda las imágenes en /public/projects/ (recomendado 1600×1000, .jpg o .webp).
+ *   Guarda las imágenes en /public/projects/ (recomendado 16:9, p. ej. 1672×941).
  * - `featured: false` lo oculta sin borrarlo.
  */
 
@@ -51,6 +51,7 @@ export const projects: Project[] = [
       en: ["Students", "Payments", "Enrollments", "Overdue balances", "Annual closings", "Treasury operations"],
     },
     stack: [], // TODO(oscar): tecnologías usadas.
+    image: { src: "/projects/tesoreria-iher.png", alt: { es: "Panel de tesorería del IHER con matrícula, cobros y saldos", en: "IHER treasury dashboard with enrollment, payments and balances" } },
     links: {},
     featured: true,
     primary: true,
@@ -72,6 +73,7 @@ export const projects: Project[] = [
       en: ["JPG / PNG upload", "Textract extraction", "JSON export", "SAR form autofill"],
     },
     stack: ["AWS Textract", "JSON"], // TODO(oscar): lenguaje y herramienta de automatización.
+    image: { src: "/projects/digitalizar-sar.png", alt: { es: "Interfaz de Digitalización SAR", en: "Digitalización SAR interface" } },
     links: {},
     featured: true,
   },
@@ -92,6 +94,7 @@ export const projects: Project[] = [
       en: ["Earrings", "Bracelets", "Necklaces", "Hoops"],
     },
     stack: [], // TODO(oscar): tecnologías usadas.
+    image: { src: "/projects/alma-de-roseth.png", alt: { es: "Sitio web de Alma de Roseth", en: "Alma de Roseth website" } },
     links: { live: "https://almaderoseth.com/" },
     featured: true,
   },
@@ -112,6 +115,7 @@ export const projects: Project[] = [
       en: ["Inventory", "Products", "Local database"],
     },
     stack: ["Android Studio", "Java", "XML", "SQLite"],
+    image: { src: "/projects/roseth-app.png", alt: { es: "App móvil de Alma de Roseth", en: "Alma de Roseth mobile app" } },
     links: {},
     featured: true,
   },
@@ -132,6 +136,7 @@ export const projects: Project[] = [
       en: ["Fleets & offices", "Contracts", "Availability", "Returns & late fees"],
     },
     stack: ["Laravel", "PHP 8.3+", "Composer", "MySQL 8+", "Node.js", "NPM"],
+    image: { src: "/projects/rentacar.png", alt: { es: "Sistema RentaCar", en: "RentaCar system" } },
     links: {},
     featured: true,
   },
@@ -152,7 +157,30 @@ export const projects: Project[] = [
       en: ["Language academy", "English", "Institutional site"],
     },
     stack: [], // TODO(oscar): tecnologías usadas.
+    image: { src: "/projects/LLC.png", alt: { es: "Sitio web de LLC", en: "LLC website" } },
     links: {}, // TODO(oscar): { live: "https://..." }
+    featured: true,
+  },
+  {
+    slug: "bodega-pro",
+    title: "Bodega Pro",
+    kind: "system",
+    category: { es: "Sistema de gestión · Inventario", en: "Management system · Inventory" },
+    summary: {
+      es: "Sistema de gestión de inventario para controlar productos, categorías, proveedores, ventas y compras, con alertas de bajo stock.",
+      en: "Inventory management system to track products, categories, suppliers, sales and purchases, with low-stock alerts.",
+    },
+    highlights: {
+      es: ["Control de inventario", "Ventas y compras", "Alertas de bajo stock", "Reportes y bitácora"],
+      en: ["Inventory control", "Sales & purchases", "Low-stock alerts", "Reports & audit log"],
+    },
+    // TODO(oscar): tecnologías usadas.
+    stack: [],
+    image: {
+      src: "/projects/bodega-pro.png",
+      alt: { es: "Panel de control de inventario de Bodega Pro", en: "Bodega Pro inventory dashboard" },
+    },
+    links: {},
     featured: true,
   },
 ];

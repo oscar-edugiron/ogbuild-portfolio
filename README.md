@@ -79,8 +79,8 @@ Están en `public/assets/personal/` y se configuran en `src/content/site.ts`:
 
 Busca `TODO(oscar)` en el código. Resumen:
 
-- [ ] `site.ts` → `url`, `email`, `whatsapp`, `university`, enlaces de `socials`
-- [ ] `projects.ts` → capturas, años y el stack de Tesorería IHER, Alma de Roseth, Digitalización SAR y LLC
+- [ ] `site.ts` → `url`, `email`, `whatsapp`, enlaces de `socials`
+- [ ] `projects.ts` → años y el stack de Tesorería IHER, Alma de Roseth, Digitalización SAR, LLC y Bodega Pro
 - [ ] `skills.ts` → confirmar la lista de tecnologías
 - [ ] `layout.tsx` → imagen Open Graph (`public/og.jpg`, 1200×630)
 
