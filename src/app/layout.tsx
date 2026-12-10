@@ -5,6 +5,8 @@ import { dictionaries } from "@/i18n/dictionaries";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
 import { IntroSplash } from "@/components/brand/IntroSplash";
 import { INTRO_KEY } from "@/components/brand/intro";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 
 const display = Big_Shoulders({
@@ -75,6 +77,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <IntroSplash />
         <LocaleProvider>{children}</LocaleProvider>
         <div className="grain" aria-hidden="true" />
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
