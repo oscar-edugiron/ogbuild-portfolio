@@ -24,6 +24,18 @@ export type ProjectImage = {
   concept?: boolean;
 };
 
+/** Demo video of a project. Silent screen recordings, so they never play sound on their own. */
+export type ProjectVideo = {
+  /** Lightest first: the browser plays the first format it supports. */
+  sources: { src: string; type: string }[];
+  /** Length shown on the cover, e.g. "0:50". */
+  duration: string;
+  width: number;
+  height: number;
+  /** Short note under the player. */
+  caption: Localized;
+};
+
 export type Project = {
   slug: string;
   title: string;
@@ -39,6 +51,8 @@ export type Project = {
   year?: string;
   image?: ProjectImage;
   links: { live?: string; repo?: string };
+  /** Video demostrativo; la portada es la captura principal (`image`). */
+  video?: ProjectVideo;
   featured: boolean;
   primary?: boolean;
 };
@@ -124,6 +138,19 @@ export const projects: Project[] = [
     stack: [],
     image: shot("alma-de-roseth.png", "Sitio web de Alma de Roseth", "Alma de Roseth website"),
     links: { live: "https://almaderoseth.com" },
+    video: {
+      sources: [
+        { src: "/videos/alma-de-roseth-web.webm", type: "video/webm" },
+        { src: "/videos/alma-de-roseth-web.mp4", type: "video/mp4" },
+      ],
+      duration: "0:50",
+      width: 1920,
+      height: 1080,
+      caption: {
+        es: "Recorrido por el sitio: portada, colecciones, piezas destacadas e historia de la marca.",
+        en: "A walk through the site: home, collections, featured pieces and the brand story.",
+      },
+    },
     featured: true,
   },
   {

@@ -188,6 +188,13 @@ describe("public files", () => {
     }
   });
 
+  it("ship every demo video source, with a cover image", () => {
+    for (const project of projects.filter((p) => p.video)) {
+      expect(project.image, project.slug).toBeDefined();
+      for (const source of project.video!.sources) expect(exists(source.src), source.src).toBe(true);
+    }
+  });
+
   it("ship the downloadable CV", () => {
     expect(exists(cv.href)).toBe(true);
   });

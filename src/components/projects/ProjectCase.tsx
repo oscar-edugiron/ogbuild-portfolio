@@ -2,10 +2,12 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { Note } from "@/components/ui/Note";
 import { featuredProjects, projectPath, type Project } from "@/content/projects";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { numberOf, pad, ProjectLinks, ProjectShot, ProjectStack } from "./ProjectParts";
+import { ProjectVideo } from "./ProjectVideo";
 
 /** Case study of one project: a stop on the Ruta 504. */
 export function ProjectCase({ slug }: { slug: string }) {
@@ -122,6 +124,37 @@ export function ProjectCase({ slug }: { slug: string }) {
           </aside>
         </div>
       </section>
+
+      {/* Demo video, when the project has one */}
+      {project.video && project.image ? (
+        <section data-theme="dark" aria-labelledby="video-title" className="night-grid py-24 md:py-32">
+          <div className="shell">
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <h2 id="video-title" data-reveal="up" className="display text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.9]">
+                {t.project.video}
+              </h2>
+              <Note arrow="down-left" arrowPosition="after" className="hidden text-3xl text-yellow md:inline-flex" arrowClassName="w-16 translate-y-5">
+                {t.project.videoNote}
+              </Note>
+            </div>
+            <div data-reveal="up" className="mt-10 md:mt-14">
+              <ProjectVideo video={project.video} poster={project.image} title={project.title} number={number} />
+            </div>
+            {live ? (
+              <a
+                href={live}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group sign mt-10 inline-flex min-h-14 items-center gap-4 bg-yellow px-6 py-3 text-[0.8rem] text-ink transition-colors duration-500 hover:bg-ivory"
+              >
+                {t.work.view} {live.replace(/^https?:\/\//, "").replace(/\/index\.html$|\/$/, "")}
+                <ArrowUpRight aria-hidden="true" className="size-4 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                <span className="sr-only">{t.a11y.newTab}</span>
+              </a>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
 
       {/* Route navigation */}
       <nav data-theme="yellow" aria-label={t.a11y.route} className="halftone bg-yellow py-16 text-ink md:py-24">

@@ -86,6 +86,10 @@ const es = {
     image: "Imagen",
     next: "Próxima parada",
     prev: "Parada anterior",
+    video: "El proyecto en acción",
+    videoNote: "dale play",
+    play: "Reproducir el video",
+    demo: "Video demostrativo",
   },
   about: {
     label: "Sobre mí",
@@ -223,6 +227,10 @@ const en: Dictionary = {
     image: "Image",
     next: "Next stop",
     prev: "Previous stop",
+    video: "The project in action",
+    videoNote: "hit play",
+    play: "Play the video",
+    demo: "Demo video",
   },
   about: {
     label: "About",
