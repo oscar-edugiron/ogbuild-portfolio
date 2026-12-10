@@ -1,16 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Check, Copy } from "lucide-react";
-import { mailtoHref, site, whatsappHref } from "@/content/site";
+import { ArrowUpRight, Check, Copy, MessageCircle, Phone } from "lucide-react";
+import { mailtoHref, site, telHref, whatsappHref } from "@/content/site";
+import { SocialIcon } from "@/components/ui/SocialIcon";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { MaskedLines } from "@/components/ui/MaskedLines";
 import { Note } from "@/components/ui/Note";
 
+const contactButton =
+  "group sign inline-flex min-h-14 items-center gap-3 border-2 border-ivory/40 px-4 py-3 text-left text-[0.8rem] transition-colors duration-300 hover:border-yellow hover:text-yellow";
+
 export function Contact() {
   const { t } = useLocale();
   const [copied, setCopied] = useState(false);
-  const whatsapp = whatsappHref();
 
   useEffect(() => {
     if (!copied) return;
@@ -23,7 +26,18 @@ export function Contact() {
       await navigator.clipboard.writeText(site.email);
       setCopied(true);
     } catch {
-      window.location.href = mailtoHref;
+      // Fallback for browsers without the async clipboard API (or without permission).
+      const field = document.createElement("textarea");
+      field.value = site.email;
+      field.setAttribute("readonly", "");
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      const ok = document.execCommand("copy");
+      field.remove();
+      if (ok) setCopied(true);
+      else window.location.href = mailtoHref;
     }
   };
 
@@ -63,27 +77,32 @@ export function Contact() {
               {t.contact.handNote}
             </Note>
             <a href={mailtoHref} className="group flex items-center gap-4 bg-yellow px-5 py-6 text-ink transition-colors duration-500 hover:bg-ivory md:px-8 md:py-8">
-              <span className="display min-w-0 flex-1 text-[clamp(2rem,4.6vw,4.75rem)] normal-case leading-none [overflow-wrap:anywhere]">{site.email}</span>
+              <span className="display min-w-0 flex-1 text-[clamp(1.75rem,4.6vw,4.75rem)] normal-case leading-none [overflow-wrap:anywhere]">
+                {site.email.split("@")[0]}
+                <wbr />@{site.email.split("@")[1]}
+              </span>
               <ArrowUpRight
                 className="size-10 shrink-0 transition-transform duration-700 ease-[var(--ease-expo)] group-hover:-translate-y-1 group-hover:translate-x-1 md:size-16"
                 strokeWidth={2}
                 aria-hidden="true"
               />
             </a>
-            <div className="meta mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <button
-                type="button"
-                onClick={copyEmail}
-                className="inline-flex items-center gap-2 font-semibold transition-colors hover:text-yellow"
-              >
-                {copied ? <Check className="size-4 text-yellow" /> : <Copy className="size-4" />}
+            <div className="mt-4 grid gap-3 sm:grid-cols-3">
+              <button type="button" onClick={copyEmail} className={contactButton}>
+                {copied ? <Check className="size-5 text-yellow" aria-hidden="true" /> : <Copy className="size-5" aria-hidden="true" />}
                 <span aria-live="polite">{copied ? t.contact.copied : t.contact.copy}</span>
               </button>
-              {whatsapp ? (
-                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="link-draw font-semibold hover:text-yellow">
-                  {t.contact.whatsapp}
-                </a>
-              ) : null}
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className={contactButton}>
+                <MessageCircle className="size-5" aria-hidden="true" />
+                <span>{t.contact.whatsapp}</span>
+                <span className="sr-only">{t.a11y.newTab}</span>
+              </a>
+              <a href={telHref} className={contactButton}>
+                <Phone className="size-5" aria-hidden="true" />
+                <span>
+                  {t.contact.call} <span className="text-muted group-hover:text-current">{site.phone}</span>
+                </span>
+              </a>
             </div>
           </div>
 
@@ -96,16 +115,19 @@ export function Contact() {
           <p className="meta text-muted">{t.contact.socials}</p>
           <ul data-reveal="stagger" className="mt-4 grid border-t-2 border-ivory sm:grid-cols-3">
             {site.socials.map((social) => (
-              <li key={social.label} className="border-b border-rule sm:border-r sm:last:border-r-0 sm:[&:not(:first-child)]:pl-6">
-                <a href={social.href} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between py-6 pr-6">
-                  <span>
+              <li key={social.id} className="border-b border-rule sm:border-r sm:last:border-r-0 sm:[&:not(:first-child)]:pl-6">
+                <a href={social.href} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-5 py-6 pr-6">
+                  <span className="grid size-14 shrink-0 place-items-center border-2 border-ivory transition-colors duration-300 group-hover:border-yellow group-hover:bg-yellow group-hover:text-ink">
+                    <SocialIcon id={social.id} className="size-6" />
+                  </span>
+                  <span className="min-w-0 flex-1">
                     <span className="display block text-5xl leading-none transition-colors duration-300 group-hover:text-yellow">
                       {social.label}
                     </span>
-                    <span className="meta mt-2 block text-muted">{social.handle}</span>
+                    <span className="meta mt-2 block truncate normal-case text-muted">{social.handle}</span>
                   </span>
                   <ArrowUpRight
-                    className="size-6 transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-yellow"
+                    className="size-6 shrink-0 transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-yellow"
                     strokeWidth={2}
                     aria-hidden="true"
                   />

@@ -8,10 +8,20 @@ type Props = {
   external?: boolean;
   icon?: React.ReactNode;
   className?: string;
+  /** Screen-reader note for links that open in a new tab. */
+  newTabLabel?: string;
 };
 
 /** Signage-style call to action. Square corners, heavy expanded label, sliding arrow. */
-export function ActionLink({ href, children, variant = "solid", external, icon, className = "" }: Props) {
+export function ActionLink({
+  href,
+  children,
+  variant = "solid",
+  external,
+  icon,
+  className = "",
+  newTabLabel = "(se abre en una pestaña nueva)",
+}: Props) {
   const base =
     "group sign relative inline-flex h-14 items-center gap-4 overflow-hidden px-6 text-[0.8rem] transition-colors duration-500";
   const styles = variant === "solid" ? "btn-solid" : "btn-outline";
@@ -23,6 +33,7 @@ export function ActionLink({ href, children, variant = "solid", external, icon, 
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     >
       <span className="relative">{children}</span>
+      {external ? <span className="sr-only">{newTabLabel}</span> : null}
       <span className="relative block size-4 overflow-hidden" aria-hidden="true">
         {icon ?? (
           <>

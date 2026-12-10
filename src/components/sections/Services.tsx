@@ -63,7 +63,7 @@ export function Services() {
               preserveAspectRatio="none"
               viewBox="0 0 100 2"
             >
-              <path data-draw d="M0 1 H100" stroke="#141414" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+              <path data-draw d="M0 1 H100" stroke="#111111" strokeWidth="2" vectorEffect="non-scaling-stroke" />
             </svg>
             <ol data-reveal="stagger" className="relative grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
               {processSteps.map((step, index) => (

@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --color-yellow: #ffd600;
-  --color-ink: #141414;
-  --color-ivory: #f4f1e8;
+  --color-yellow: #ffd32a;
+  --color-ink: #111111;
+  --color-ivory: #f5f2e9;
   --color-ash: #2a2a28;
   --color-stone: #6e6b63;
   --color-fog: #a3a096;
@@ -57,7 +57,7 @@
 [data-theme="light"] {
   --fg: var(--color-ink);
   --fg-muted: var(--color-stone);
-  --rule: rgb(20 20 20 / 0.16);
+  --rule: rgb(17 17 17 / 0.16);
   background-color: var(--color-ivory);
   color: var(--fg);
 }
@@ -65,15 +65,15 @@
 [data-theme="dark"] {
   --fg: var(--color-ivory);
   --fg-muted: var(--color-fog);
-  --rule: rgb(244 241 232 / 0.16);
+  --rule: rgb(245 242 233 / 0.16);
   background-color: var(--color-ink);
   color: var(--fg);
 }
 
 [data-theme="yellow"] {
   --fg: var(--color-ink);
-  --fg-muted: rgb(20 20 20 / 0.66);
-  --rule: rgb(20 20 20 / 0.22);
+  --fg-muted: rgb(17 17 17 / 0.66);
+  --rule: rgb(17 17 17 / 0.22);
   background-color: var(--color-yellow);
   color: var(--fg);
 }
@@ -255,21 +255,21 @@
 }
 
 .halftone {
-  background-image: radial-gradient(rgb(20 20 20 / 0.16) 1px, transparent 1.4px);
+  background-image: radial-gradient(rgb(17 17 17 / 0.16) 1px, transparent 1.4px);
   background-size: 9px 9px;
 }
 
 .paper-grid {
   background-image:
-    linear-gradient(rgb(20 20 20 / 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(20 20 20 / 0.055) 1px, transparent 1px);
+    linear-gradient(rgb(17 17 17 / 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(17 17 17 / 0.055) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
 .night-grid {
   background-image:
-    linear-gradient(rgb(244 241 232 / 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(244 241 232 / 0.05) 1px, transparent 1px);
+    linear-gradient(rgb(245 242 233 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(245 242 233 / 0.05) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
@@ -305,6 +305,32 @@
 html.motion [data-intro] {
   visibility: hidden;
   animation: intro-fallback 0s 4s forwards;
+}
+
+/* First-visit OG.BUILD splash (see IntroSplash). Hidden by a fallback if scripts fail. */
+.og-splash {
+  display: none;
+}
+
+html.intro .og-splash {
+  display: grid;
+  animation: splash-fallback 0.4s 8s forwards;
+}
+
+html.intro .og-splash svg {
+  visibility: hidden;
+}
+
+html.intro body {
+  overflow: hidden;
+}
+
+@keyframes splash-fallback {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
 }
 
 @keyframes intro-fallback {

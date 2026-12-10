@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { mailtoHref, site } from "@/content/site";
+import { SocialIcon } from "@/components/ui/SocialIcon";
+import { AnimatedLogo } from "@/components/brand/AnimatedLogo";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { useSectionAt, type SectionTheme } from "@/lib/useSectionAt";
 import { LanguageToggle } from "@/components/ui/LanguageToggle";
@@ -10,13 +12,15 @@ import { LanguageToggle } from "@/components/ui/LanguageToggle";
 export const sections = ["work", "about", "skills", "services", "contact"] as const;
 
 const themeClasses: Record<SectionTheme, { bar: string; text: string; logo: string }> = {
-  light: { bar: "bg-ivory/90", text: "text-ink", logo: "bg-ink text-yellow" },
-  dark: { bar: "bg-ink/90", text: "text-ivory", logo: "bg-yellow text-ink" },
-  yellow: { bar: "bg-yellow/90", text: "text-ink", logo: "bg-ink text-yellow" },
+  light: { bar: "bg-ivory/90", text: "text-ink", logo: "text-ink" },
+  dark: { bar: "bg-ink/90", text: "text-ivory", logo: "text-yellow [--og-flash:#F5F2E9]" },
+  yellow: { bar: "bg-yellow/90", text: "text-ink", logo: "text-ink [--og-flash:#F5F2E9]" },
 };
 
-export function Navbar() {
-  const { t, pick } = useLocale();
+/** `home` = on the one-page portfolio; elsewhere, section links point back to it. */
+export function Navbar({ home = true }: { home?: boolean }) {
+  const base = home ? "" : "/";
+  const { t } = useLocale();
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -58,12 +62,8 @@ export function Navbar() {
         } ${colors.text} ${scrolled && !open ? `${colors.bar} backdrop-blur-sm` : "bg-transparent"}`}
       >
         <nav className="shell flex h-16 items-center justify-between md:h-[4.5rem]" aria-label={t.a11y.mainNav}>
-          <a href="#top" className="group flex items-center gap-3" aria-label={`${site.name} — ${t.a11y.home}`}>
-            <span
-              className={`display flex h-9 w-12 items-center justify-center text-2xl leading-none transition-[transform,background-color,color] duration-500 group-hover:-rotate-6 ${colors.logo}`}
-            >
-              {site.initials}
-            </span>
+          <a href={home ? "#top" : "/"} className="group flex items-center gap-4" aria-label={`${site.brand} · ${site.name} — ${t.a11y.home}`}>
+            <AnimatedLogo variant="compact" className={`h-8 w-auto transition-colors duration-500 md:h-9 ${colors.logo}`} />
             <span className="meta hidden leading-tight lg:block">
               {site.name}
               <br />
@@ -76,7 +76,7 @@ export function Navbar() {
           <ul className="hidden items-center gap-7 md:flex">
             {sections.map((id, index) => (
               <li key={id}>
-                <a href={`#${id}`} className="group meta flex items-baseline gap-1.5">
+                <a href={`${base}#${id}`} className="group meta flex items-baseline gap-1.5">
                   <span className="opacity-50 transition-opacity group-hover:opacity-100">0{index + 1}</span>
                   <span className="link-draw pb-0.5 font-semibold">{t.nav[id]}</span>
                 </a>
@@ -111,7 +111,7 @@ export function Navbar() {
         <ul className="shell mt-4 flex-1 border-t-2 border-ink">
           {sections.map((id, index) => (
             <li key={id} className="border-b-2 border-ink">
-              <a href={`#${id}`} onClick={() => setOpen(false)} className="flex items-baseline justify-between py-3">
+              <a href={`${base}#${id}`} onClick={() => setOpen(false)} className="flex items-baseline justify-between py-3">
                 <span className="display text-6xl leading-none">{t.nav[id]}</span>
                 <span className="meta">
                   {t.route.stop} 0{index + 1}
@@ -121,8 +121,16 @@ export function Navbar() {
           ))}
         </ul>
         <div className="shell meta flex items-center justify-between pb-8">
-          <a href={mailtoHref}>{site.email}</a>
-          <span>{pick(site.country)}</span>
+          <a href={mailtoHref} className="min-w-0 truncate normal-case">
+            {site.email}
+          </a>
+          <span className="flex shrink-0 items-center gap-4">
+            {site.socials.map((social) => (
+              <a key={social.id} href={social.href} target="_blank" rel="noopener noreferrer" aria-label={`${social.label} ${t.a11y.newTab}`}>
+                <SocialIcon id={social.id} className="size-5" />
+              </a>
+            ))}
+          </span>
         </div>
       </div>
     </>

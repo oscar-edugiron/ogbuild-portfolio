@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Big_Shoulders, Caveat, Geist_Mono } from "next/font/google";
-import { site } from "@/content/site";
+import { hasPublicUrl, site } from "@/content/site";
 import { dictionaries } from "@/i18n/dictionaries";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
+import { IntroSplash } from "@/components/brand/IntroSplash";
+import { INTRO_KEY } from "@/components/brand/intro";
 import "./globals.css";
 
 const display = Big_Shoulders({
@@ -31,13 +33,14 @@ export const metadata: Metadata = {
   title: meta.title,
   description: meta.description,
   authors: [{ name: site.name }],
+  robots: hasPublicUrl ? { index: true, follow: true } : { index: false, follow: false },
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: site.url,
     title: meta.title,
     description: meta.description,
-    siteName: site.name,
+    siteName: `${site.brand} · ${site.name}`,
     locale: "es_HN",
     alternateLocale: ["en_US"],
     // TODO(oscar): añade /public/og.jpg (1200×630) y descomenta.
@@ -47,11 +50,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#141414",
+  themeColor: "#111111",
 };
 
-/** Runs before paint: enables intro animations only when motion is allowed. */
-const motionScript = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')}catch(e){}`;
+/**
+ * Runs before paint: enables intro animations only when motion is allowed, and the
+ * OG.BUILD splash only on the first visit.
+ */
+const motionScript = `try{var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion');try{if(!localStorage.getItem('${INTRO_KEY}'))d.classList.add('intro')}catch(e){}}}catch(e){}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -64,6 +70,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script dangerouslySetInnerHTML={{ __html: motionScript }} />
       </head>
       <body>
+        <IntroSplash />
         <LocaleProvider>{children}</LocaleProvider>
         <div className="grain" aria-hidden="true" />
       </body>

@@ -27,8 +27,8 @@ export function RotatingBadge({ text, center, className = "" }: { text: string; 
         <defs>
           <path id="badge-circle" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" />
         </defs>
-        <circle cx="100" cy="100" r="98" fill="#141414" />
-        <text fill="#FFD600" fontFamily="var(--font-geist-mono)" fontSize="15.5" letterSpacing="3.4">
+        <circle cx="100" cy="100" r="98" fill="#111111" />
+        <text fill="#FFD32A" fontFamily="var(--font-geist-mono)" fontSize="15.5" letterSpacing="3.4">
           <textPath href="#badge-circle">{text}</textPath>
         </text>
       </svg>

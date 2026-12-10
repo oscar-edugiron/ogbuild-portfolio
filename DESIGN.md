@@ -20,9 +20,9 @@ ideas desde el código.
 
 | Token    | Valor     | Uso                                                       |
 | -------- | --------- | --------------------------------------------------------- |
-| `yellow` | `#FFD600` | Color de marca. Planos completos, subrayados, sellos      |
-| `ink`    | `#141414` | Negro principal: texto sobre claros, fondos oscuros       |
-| `ivory`  | `#F4F1E8` | Marfil: fondos claros, texto sobre negro                  |
+| `yellow` | `#FFD32A` | Color de marca. Planos completos, subrayados, sellos      |
+| `ink`    | `#111111` | Negro principal: texto sobre claros, fondos oscuros       |
+| `ivory`  | `#F5F2E9` | Marfil: fondos claros, texto sobre negro                  |
 | `ash`    | `#2A2A28` | Superficies sobre negro                                    |
 | `stone`  | `#6E6B63` | Texto secundario sobre marfil                              |
 | `fog`    | `#A3A096` | Texto secundario sobre negro                               |

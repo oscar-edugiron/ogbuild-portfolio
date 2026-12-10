@@ -67,6 +67,34 @@ idioma por defecto; el inglés solo aparece si el visitante lo elige. El tipo de
 `es`, así que TypeScript avisa si falta una traducción. Usa `*asteriscos*` para marcar palabras
 resaltadas (subrayado amarillo, amarillo o contorno según el fondo). El idioma elegido se guarda en `localStorage`.
 
+## Dominio y producción
+
+El dominio elegido es **ogbuild.dev** (todavía sin activar). La URL pública se lee de una variable de entorno:
+
+```
+NEXT_PUBLIC_SITE_URL=https://ogbuild.dev
+```
+
+Defínela en el hosting (o en `.env.production.local`) cuando el dominio esté activo; `.env.example` lo documenta.
+Sin ella, metadatos, `sitemap.xml` y `robots.txt` usan `http://localhost:3000` y el sitio pide **no** ser indexado,
+para no publicar un dominio que todavía no responde.
+
+## Proyectos y páginas
+
+Cada proyecto tiene su caso de estudio en `/proyectos/[slug]` (generado de forma estática).
+Los botones se distinguen así, y solo aparecen con enlaces confirmados en `src/content/projects.ts`:
+
+- **Ver proyecto** → caso de estudio dentro del portafolio
+- **Visitar sitio web ↗** → sitio público en otra pestaña (`links.live`)
+- **Ver código ↗** → repositorio de GitHub en otra pestaña (`links.repo`)
+
+## Marca OG.BUILD
+
+- `src/components/brand/logoPaths.ts`: el logotipo vectorizado desde `public/assets/logo/logo-og.png`, separado en grupos (O, G, flecha, punto, BUILD, línea, estaciones, eslogan, insignia, estrellas, "Hecho en Honduras").
+- `src/components/brand/AnimatedLogo.tsx`: componente reutilizable (`variant="full" | "compact"`) con la animación «Ideas en movimiento» al pasar el cursor, hacer clic o tocar. Colores con `--og-ink`, `--og-paper` y `--og-flash`.
+- `src/components/brand/IntroSplash.tsx`: introducción breve solo en la primera visita (se omite con movimiento reducido).
+- Los datos de contacto viven únicamente en `src/content/site.ts`.
+
 ## Fotografías
 
 Están en `public/assets/personal/` y se configuran en `src/content/site.ts`:
@@ -79,8 +107,7 @@ Están en `public/assets/personal/` y se configuran en `src/content/site.ts`:
 
 Busca `TODO(oscar)` en el código. Resumen:
 
-- [ ] `site.ts` → `url`, `email`, `whatsapp`, enlaces de `socials`
-- [ ] `projects.ts` → años y el stack de Tesorería IHER, Alma de Roseth, Digitalización SAR, LLC y Bodega Pro
+- [ ] `projects.ts` → stack de Tesorería IHER, Alma de Roseth Web, Bodega Pro y Language Learning Center; enlaces a repositorios; marcar con `concept: true` las imágenes que sean propuestas de diseño
 - [ ] `skills.ts` → confirmar la lista de tecnologías
 - [ ] `layout.tsx` → imagen Open Graph (`public/og.jpg`, 1200×630)
 

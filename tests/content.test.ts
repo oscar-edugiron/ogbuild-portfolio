@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { defaultLocale, locales } from "@/i18n/config";
 import { dictionaries } from "@/i18n/dictionaries";
-import { featuredProjects, primaryProject, projects, secondaryProjects } from "@/content/projects";
+import { featuredProjects, primaryProject, projectPath, projects, secondaryProjects } from "@/content/projects";
 import { processSteps, services } from "@/content/services";
 import { skillGroups } from "@/content/skills";
 import { site } from "@/content/site";
@@ -72,16 +72,30 @@ describe("projects", () => {
   it("include the real projects in order, with Tesorería IHER as the main one", () => {
     expect(featuredProjects.map((project) => project.title)).toEqual([
       "Tesorería IHER",
-      "Digitalización SAR",
-      "Alma de Roseth",
-      "Alma de Roseth App Móvil",
-      "RentaCar",
-      "LLC",
+      "Digitalizar SAR",
+      "Alma de Roseth Web",
+      "Alma de Roseth App",
       "Bodega Pro",
+      "Renta Car",
+      "Language Learning Center",
     ]);
     expect(primaryProject.slug).toBe("tesoreria-iher");
     expect(projects.filter((project) => project.primary)).toHaveLength(1);
     expect(secondaryProjects).not.toContain(primaryProject);
+  });
+
+  it("only link the public sites that are confirmed", () => {
+    const live = Object.fromEntries(projects.filter((p) => p.links.live).map((p) => [p.slug, p.links.live]));
+    expect(live).toEqual({
+      "alma-de-roseth-web": "https://almaderoseth.com",
+      "language-learning-center": "https://oscar-edugiron.github.io/Pagina_LLC/index.html",
+    });
+    expect(projects.filter((p) => p.links.repo)).toHaveLength(0);
+  });
+
+  it("give every project its own case-study route", () => {
+    expect(new Set(featuredProjects.map(projectPath)).size).toBe(featuredProjects.length);
+    expect(projectPath(primaryProject)).toBe("/proyectos/tesoreria-iher");
   });
 
   it("list highlights in every language with the same count", () => {
@@ -114,6 +128,13 @@ describe("site", () => {
   it("has a valid email shape and URL", () => {
     expect(site.email).toMatch(/^[^\s@]+@[^\s@]+\.[^\s@]+$/);
     expect(() => new URL(site.url)).not.toThrow();
+  });
+
+  it("has real contact links, with no placeholders", () => {
+    expect(site.phoneE164).toMatch(/^504\d{8}$/);
+    expect(site.socials.map((social) => social.id)).toEqual(["github", "linkedin", "instagram"]);
+    for (const social of site.socials) expect(social.href).toMatch(/^https:\/\/(www\.)?(github|linkedin|instagram)\.com\//);
+    expect(JSON.stringify(site)).not.toMatch(/tucorreo|ejemplo|@usuario|"#"/);
   });
 
   it("spells the name without an accent on Oscar", () => {

@@ -36,7 +36,7 @@ export function Cutout({ photo, alt, pendingLabel, pendingHint, className = "" }
             <circle cx="1.5" cy="1.5" r="1.1" fill="#2a2a28" />
           </pattern>
         </defs>
-        <g fill="#141414">
+        <g fill="#111111">
           <ellipse cx="200" cy="150" rx="78" ry="94" />
           <path d="M172 228 h56 v52 h-56 z" />
           <path d="M28 500 C 34 372, 104 298, 200 296 C 296 298, 366 372, 372 500 Z" />

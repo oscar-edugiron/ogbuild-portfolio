@@ -2,10 +2,11 @@ import type { Localized } from "@/i18n/config";
 
 /**
  * Datos personales del sitio.
- * Todo lo marcado con TODO(oscar) es un marcador temporal: reemplázalo con tus datos reales.
+ * Única fuente de verdad para los datos personales y de contacto.
  */
 
 export type SocialLink = {
+  id: "github" | "linkedin" | "instagram";
   label: string;
   /** Usuario o texto corto que se muestra junto a la red. */
   handle: string;
@@ -25,17 +26,27 @@ export const site = {
   firstName: "Oscar",
   lastName: "Girón",
   initials: "OG",
+  /** Marca profesional (el nombre del hero sigue siendo el personal). */
+  brand: "OG.BUILD",
   /** Número de la "ruta" del sitio: 504 es el código telefónico de Honduras. */
   route: "504",
 
-  // TODO(oscar): dominio final del portafolio (metadatos y Open Graph).
-  url: "https://example.com",
+  /**
+   * URL pública del sitio (metadatos, Open Graph, sitemap y robots).
+   * En producción se define con NEXT_PUBLIC_SITE_URL=https://ogbuild.dev (ver .env.example).
+   * Sin la variable se usa la dirección local, así no se publica un dominio que aún no está activo.
+   */
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/+$/, ""),
+  /** Dominio elegido para el portafolio (todavía sin activar). */
+  domain: "ogbuild.dev",
 
-  // TODO(oscar): correo de contacto real.
-  email: "tucorreo@ejemplo.com",
 
-  // TODO(oscar): número en formato internacional sin "+" ni espacios, p. ej. "504XXXXXXXX".
-  whatsapp: null as string | null,
+  /** Contacto: única fuente de verdad para correo, teléfono, WhatsApp y redes. */
+  email: "oscareduardogironcorrales@gmail.com",
+  /** Teléfono tal como se muestra. */
+  phone: "+504 3349-4284",
+  /** Número internacional sin "+" ni espacios (tel: y WhatsApp). */
+  phoneE164: "50433494284",
 
   country: { es: "Honduras", en: "Honduras" } satisfies Localized,
   timeZone: "America/Tegucigalpa",
@@ -80,16 +91,21 @@ export const site = {
     { id: "code", label: { es: "Programación", en: "Coding" }, note: { es: "ideas → software", en: "ideas → software" } },
   ] satisfies Interest[],
 
-  // TODO(oscar): enlaces reales a tus redes.
   socials: [
-    { label: "GitHub", handle: "@usuario", href: "#" },
-    { label: "LinkedIn", handle: "/in/usuario", href: "#" },
-    { label: "Instagram", handle: "@usuario", href: "#" },
+    { id: "github", label: "GitHub", handle: "@oscar-edugiron", href: "https://github.com/oscar-edugiron" },
+    {
+      id: "linkedin",
+      label: "LinkedIn",
+      handle: "/in/oscar-girón",
+      href: "https://www.linkedin.com/in/oscar-gir%C3%B3n-366906416/",
+    },
+    { id: "instagram", label: "Instagram", handle: "@oscar_edugiron", href: "https://www.instagram.com/oscar_edugiron/" },
   ] satisfies SocialLink[],
 } as const;
 
-export function whatsappHref(): string | null {
-  return site.whatsapp ? `https://wa.me/${site.whatsapp}` : null;
-}
-
+export const whatsappHref = `https://wa.me/${site.phoneE164}`;
+export const telHref = `tel:+${site.phoneE164}`;
 export const mailtoHref = `mailto:${site.email}`;
+
+/** True once NEXT_PUBLIC_SITE_URL points at the live domain: only then may search engines index. */
+export const hasPublicUrl = Boolean(process.env.NEXT_PUBLIC_SITE_URL);

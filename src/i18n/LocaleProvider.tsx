@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useSyncExternalStore } from "react";
 import { defaultLocale, isLocale, type Locale, type Localized } from "./config";
 import { dictionaries, type Dictionary } from "./dictionaries";
@@ -59,8 +60,12 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
     () => defaultLocale,
   );
 
+  const pathname = usePathname();
+
   useEffect(() => {
     document.documentElement.lang = locale;
+    // Only the home page title is translated here; project pages keep their own metadata.
+    if (pathname !== "/") return;
     const title = dictionaries[locale].meta.title;
     const apply = () => {
       if (document.title !== title) document.title = title;
@@ -70,7 +75,7 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
     const observer = new MutationObserver(apply);
     observer.observe(document.head, { childList: true, subtree: true, characterData: true });
     return () => observer.disconnect();
-  }, [locale]);
+  }, [locale, pathname]);
 
   const setLocale = useCallback((next: Locale) => writeLocale(next), []);
 

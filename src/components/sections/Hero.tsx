@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { ArrowDown } from "lucide-react";
-import { mailtoHref, site } from "@/content/site";
+import { site, whatsappHref } from "@/content/site";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
 import { ActionLink } from "@/components/ui/ActionLink";
@@ -42,8 +42,10 @@ export function Hero() {
           gsap.set(path, { strokeDasharray: length, strokeDashoffset: length });
         });
 
-        gsap
-          .timeline({ defaults: { ease: "expo.out" } })
+        // On the first visit, wait for the OG.BUILD splash to lift.
+        const waiting = document.documentElement.classList.contains("intro");
+        const intro = gsap
+          .timeline({ defaults: { ease: "expo.out" }, paused: waiting })
           .from(q("[data-hero-disc]"), { scale: 0, duration: 1.6 }, 0)
           .from(q("[data-hero-line='1'] [data-hero-char]"), { yPercent: 120, duration: 1.3, stagger: 0.05 }, 0.15)
           .from(q("[data-hero-line='2'] [data-hero-char]"), { yPercent: 120, duration: 1.3, stagger: 0.05 }, 0.3)
@@ -53,6 +55,8 @@ export function Hero() {
           .from(q("[data-hero-note]"), { autoAlpha: 0, y: 14, duration: 1, stagger: 0.12 }, 1)
           .from(q("[data-hero-fade]"), { y: 24, opacity: 0, duration: 1.1, stagger: 0.07 }, 0.8)
           .from(q("[data-hero-stripes]"), { scaleX: 0, duration: 1.4, ease: "power4.inOut" }, 0.6);
+        const start = () => intro.play();
+        if (waiting) window.addEventListener("og:intro-done", start, { once: true });
 
         // Moderate parallax: the name splits apart, the portrait lags behind, the disc grows.
         const scroll = { trigger: root.current, start: "top top", end: "bottom top", scrub: 0.6 };
@@ -61,6 +65,7 @@ export function Hero() {
         gsap.to(q("[data-hero-photo]"), { yPercent: 10, ease: "none", scrollTrigger: scroll });
         gsap.to(q("[data-hero-disc]"), { scale: 1.35, ease: "none", scrollTrigger: scroll });
         gsap.to(q("[data-hero-badge]"), { yPercent: -80, rotate: 90, ease: "none", scrollTrigger: scroll });
+        return () => window.removeEventListener("og:intro-done", start);
       });
     },
     { scope: root },
@@ -190,7 +195,9 @@ export function Hero() {
             <Rich text={t.hero.intro} />
           </p>
           <div data-intro data-hero-fade className="flex flex-wrap items-start gap-3 md:col-span-3 md:justify-end">
-            <ActionLink href={mailtoHref}>{t.hero.ctaPrimary}</ActionLink>
+            <ActionLink href={whatsappHref} external newTabLabel={t.a11y.newTab}>
+              {t.hero.ctaPrimary}
+            </ActionLink>
             <ActionLink
               href="#work"
               variant="outline"
