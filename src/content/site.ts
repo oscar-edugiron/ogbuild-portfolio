@@ -30,6 +30,16 @@ export type LifePhoto = Photo & {
   text: Localized;
 };
 
+/**
+ * Public address of the site, used only on the server (metadata, sitemap, robots):
+ * 1. NEXT_PUBLIC_SITE_URL, once the ogbuild.dev domain is active;
+ * 2. on Vercel, the project's production address (or the preview deployment's own);
+ * 3. locally, the dev server.
+ */
+const vercelHost =
+  process.env.VERCEL_ENV === "production" ? process.env.VERCEL_PROJECT_PRODUCTION_URL : process.env.VERCEL_URL;
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || (vercelHost ? `https://${vercelHost}` : "http://localhost:3000");
+
 export const site = {
   name: "Oscar Girón",
   firstName: "Oscar",
@@ -40,12 +50,8 @@ export const site = {
   /** Número de la "ruta" del sitio: 504 es el código telefónico de Honduras. */
   route: "504",
 
-  /**
-   * URL pública del sitio (metadatos, Open Graph, sitemap y robots).
-   * En producción se define con NEXT_PUBLIC_SITE_URL=https://ogbuild.dev (ver .env.example).
-   * Sin la variable se usa la dirección local, así no se publica un dominio que aún no está activo.
-   */
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/+$/, ""),
+  /** URL pública del sitio (ver `siteUrl` arriba y .env.example). */
+  url: siteUrl.replace(/\/+$/, ""),
   /** Dominio elegido para el portafolio (todavía sin activar). */
   domain: "ogbuild.dev",
 
@@ -67,7 +73,7 @@ export const site = {
 
   /** Fotografía sin fondo (PNG transparente) que se integra con el nombre en el hero. */
   heroCutout: {
-    src: "/assets/personal/hero-oscar.png",
+    src: "/assets/personal/hero-oscar.webp",
     width: 1086,
     height: 1448,
     alt: { es: "Oscar Girón", en: "Oscar Girón" },
@@ -75,7 +81,7 @@ export const site = {
 
   /** Retrato editorial para "Sobre mí". */
   aboutPhoto: {
-    src: "/assets/personal/portrait-oscar.png",
+    src: "/assets/personal/portrait-oscar.webp",
     width: 1086,
     height: 1448,
     alt: { es: "Retrato de Oscar Girón", en: "Portrait of Oscar Girón" },
@@ -83,7 +89,7 @@ export const site = {
 
   /** Foto horizontal trabajando, usada en el manifiesto. */
   deskPhoto: {
-    src: "/assets/personal/developer-oscar.png",
+    src: "/assets/personal/developer-oscar.webp",
     width: 1672,
     height: 941,
     alt: {
@@ -208,4 +214,5 @@ export const telHref = `tel:+${site.phoneE164}`;
 export const mailtoHref = `mailto:${site.email}`;
 
 /** True once NEXT_PUBLIC_SITE_URL points at the live domain: only then may search engines index. */
-export const hasPublicUrl = Boolean(process.env.NEXT_PUBLIC_SITE_URL);
+/** Only production is indexed: Vercel previews and local builds ask search engines to stay away. */
+export const hasPublicUrl = Boolean(process.env.NEXT_PUBLIC_SITE_URL) || process.env.VERCEL_ENV === "production";
