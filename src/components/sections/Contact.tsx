@@ -61,7 +61,7 @@ export function Contact() {
         <h2
           id="contact-title"
           data-reveal="lines"
-          className="display mt-10 text-[clamp(4.5rem,14.5vw,15rem)] leading-[0.8]"
+          className="display mt-10 text-[clamp(3rem,14.5vw,15rem)] leading-[0.8]"
         >
           <MaskedLines lines={t.contact.title} lineClassNames={["", "pl-[0.4em]"]} />
         </h2>
@@ -77,9 +77,13 @@ export function Contact() {
               {t.contact.handNote}
             </Note>
             <a href={mailtoHref} className="group flex items-center gap-4 bg-yellow px-5 py-6 text-ink transition-colors duration-500 hover:bg-ivory md:px-8 md:py-8">
-              <span className="display min-w-0 flex-1 text-[clamp(1.75rem,4.6vw,4.75rem)] normal-case leading-none [overflow-wrap:anywhere]">
-                {site.email.split("@")[0]}
-                <wbr />@{site.email.split("@")[1]}
+              {/* Sized from its own width so the name before the @ always fits on one line:
+                  the address breaks only before the @, never in the middle of a word. */}
+              <span className="@container min-w-0 flex-1">
+                <span className="display block text-[min(9cqi,4.75rem)] normal-case leading-[0.95]">
+                  <span className="block whitespace-nowrap">{site.email.split("@")[0]}</span>
+                  <span className="block whitespace-nowrap">@{site.email.split("@")[1]}</span>
+                </span>
               </span>
               <ArrowUpRight
                 className="size-10 shrink-0 transition-transform duration-700 ease-[var(--ease-expo)] group-hover:-translate-y-1 group-hover:translate-x-1 md:size-16"
