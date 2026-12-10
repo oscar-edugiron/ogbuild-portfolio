@@ -126,7 +126,7 @@ export function Hero() {
             data-intro
             data-hero-disc
             aria-hidden="true"
-            className="absolute bottom-[6%] left-1/2 aspect-square w-[78vw] -translate-x-1/2 md:left-[54%] md:w-[1.75em]"
+            className="absolute inset-x-0 bottom-[6%] mx-auto aspect-square w-[78vw] md:inset-x-auto md:left-[54%] md:mx-0 md:w-[1.75em] md:-translate-x-1/2"
           >
             <div data-hero-disc-in className="halftone size-full rounded-full bg-yellow" />
           </div>
@@ -153,7 +153,7 @@ export function Hero() {
           <div
             data-intro
             data-hero-photo
-            className="absolute bottom-0 left-1/2 z-10 h-[76%] -translate-x-1/2 md:left-[54%] md:h-[92%]"
+            className="absolute inset-x-0 bottom-0 z-10 flex h-[76%] justify-center md:inset-x-auto md:left-[54%] md:block md:h-[92%] md:-translate-x-1/2"
           >
             <div data-hero-photo-in className="h-full">
               <Cutout
