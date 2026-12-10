@@ -35,7 +35,7 @@ export function SectionHeading({ index, label, title, id, aside, children }: Pro
         <h2
           id={id}
           data-reveal="lines"
-          className={`display text-[clamp(3.75rem,10.5vw,11.5rem)] leading-[0.82] ${aside ? "lg:col-span-9" : "lg:col-span-12"}`}
+          className={`display text-[clamp(min(3.75rem,14vw),10.5vw,11.5rem)] leading-[0.82] ${aside ? "lg:col-span-9" : "lg:col-span-12"}`}
         >
           <MaskedLines lines={title} lineClassNames={["", "pl-[0.6em]"]} />
         </h2>
