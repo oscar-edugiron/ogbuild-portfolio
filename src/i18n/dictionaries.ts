@@ -53,6 +53,7 @@ const es = {
     stop: "Manifiesto",
     text: "Escribo código para que las ideas no se queden quietas. Tomo procesos que viven en papel, en hojas de cálculo o en la cabeza de alguien, y los convierto en software claro, rápido y útil.",
     note: "la idea de todo esto",
+    photoNote: "donde las ideas se vuelven código",
   },
   work: {
     label: "Proyectos",
@@ -169,6 +170,7 @@ const en: Dictionary = {
     stop: "Manifesto",
     text: "I write code so ideas don't stand still. I take processes that live on paper, in spreadsheets or in someone's head, and turn them into software that is clear, fast and useful.",
     note: "the point of it all",
+    photoNote: "where ideas turn into code",
   },
   work: {
     label: "Work",

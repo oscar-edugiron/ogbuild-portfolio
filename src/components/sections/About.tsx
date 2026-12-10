@@ -51,7 +51,7 @@ export function About() {
           {/* Pinned print with tape */}
           <figure className="relative mx-auto w-full max-w-md lg:col-span-5 lg:mx-0" data-parallax="0.06">
             <div className="relative -rotate-2 bg-ivory p-3 shadow-[0_1px_0_rgb(20_20_20/0.2)] ring-2 ring-ink">
-              <div data-reveal="clip" className="relative aspect-[4/5] overflow-hidden bg-ink">
+              <div data-reveal="clip" className="relative aspect-[3/4] overflow-hidden bg-ink">
                 <div data-clip-inner className="absolute inset-0">
                   {site.aboutPhoto ? (
                     <Image
@@ -59,7 +59,7 @@ export function About() {
                       alt={pick(site.aboutPhoto.alt)}
                       fill
                       sizes="(min-width: 1024px) 34vw, 90vw"
-                      className="object-cover"
+                      className="object-cover object-top"
                     />
                   ) : (
                     <div className="halftone absolute inset-0 flex items-end bg-yellow p-4" role="img" aria-label={t.about.photoPending}>

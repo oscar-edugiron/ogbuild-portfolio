@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { site } from "@/content/site";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
@@ -12,7 +13,7 @@ import { Note } from "@/components/ui/Note";
  * while two "tapes" slide in opposite directions and the manifesto lights up word by word.
  */
 export function Manifesto() {
-  const { t, locale } = useLocale();
+  const { t, locale, pick } = useLocale();
   const root = useRef<HTMLDivElement>(null);
   const words = t.manifesto.text.split(" ");
   const tape = [t.manifesto.tape, site.initials, `${t.route.label} ${site.route}`, t.manifesto.tape, site.lastName];
@@ -102,6 +103,30 @@ export function Manifesto() {
             ))}
           </p>
         </div>
+
+        {site.deskPhoto ? (
+          <figure className="shell mt-20 grid gap-6 md:mt-28 lg:grid-cols-12 lg:gap-x-8">
+            <div className="group relative lg:col-span-9 lg:col-start-4">
+              <div data-reveal="clip" className="relative aspect-[16/9] overflow-hidden border-4 border-ink bg-ink">
+                <div data-clip-inner className="absolute inset-0">
+                  <Image
+                    src={site.deskPhoto.src}
+                    alt={pick(site.deskPhoto.alt)}
+                    fill
+                    sizes="(min-width: 1024px) 70vw, 100vw"
+                    className="object-cover grayscale contrast-[1.15] transition-[filter,transform] duration-700 ease-[var(--ease-expo)] group-hover:scale-[1.03] group-hover:grayscale-0"
+                  />
+                </div>
+              </div>
+              <span aria-hidden="true" className="stripes absolute -bottom-3 right-8 h-3 w-1/4" />
+            </div>
+            <figcaption className="flex items-end lg:col-span-3 lg:col-start-1 lg:row-start-1">
+              <Note arrow="right" arrowPosition="after" className="text-3xl" arrowClassName="w-20">
+                {t.manifesto.photoNote}
+              </Note>
+            </figcaption>
+          </figure>
+        ) : null}
       </section>
     </div>
   );

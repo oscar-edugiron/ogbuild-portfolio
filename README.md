@@ -67,13 +67,20 @@ idioma por defecto; el inglés solo aparece si el visitante lo elige. El tipo de
 `es`, así que TypeScript avisa si falta una traducción. Usa `*asteriscos*` para marcar palabras
 resaltadas (subrayado amarillo, amarillo o contorno según el fondo). El idioma elegido se guarda en `localStorage`.
 
+## Fotografías
+
+Están en `public/assets/personal/` y se configuran en `src/content/site.ts`:
+
+- `hero-oscar.png` → hero (PNG **sin fondo**, se integra con el nombre)
+- `portrait-oscar.png` → "Sobre mí"
+- `developer-oscar.png` → manifiesto (en blanco y negro; recupera el color al pasar el cursor)
+
 ## Pendientes (marcadores temporales)
 
 Busca `TODO(oscar)` en el código. Resumen:
 
-- [ ] `site.ts` → `heroCutout` (tu foto **sin fondo**, PNG transparente vertical en `/public/oscar-cutout.png`),
-      `aboutPhoto`, `url`, `email`, `whatsapp`, `university`, enlaces de `socials`
-- [ ] `projects.ts` → capturas, años y el stack de Tesorería IHER, Alma de Roseth y Digitalización SAR
+- [ ] `site.ts` → `url`, `email`, `whatsapp`, `university`, enlaces de `socials`
+- [ ] `projects.ts` → capturas, años y el stack de Tesorería IHER, Alma de Roseth, Digitalización SAR y LLC
 - [ ] `skills.ts` → confirmar la lista de tecnologías
 - [ ] `layout.tsx` → imagen Open Graph (`public/og.jpg`, 1200×630)
 

@@ -135,6 +135,26 @@ export const projects: Project[] = [
     links: {},
     featured: true,
   },
+  {
+    slug: "llc",
+    title: "LLC",
+    kind: "web",
+    category: {
+      es: "Sitio web · Academia de inglés",
+      en: "Website · English academy",
+    },
+    summary: {
+      es: "Sitio web para LLC, una academia de idiomas dedicada a la enseñanza del inglés.",
+      en: "Website for LLC, a language academy dedicated to teaching English.",
+    },
+    highlights: {
+      es: ["Academia de idiomas", "Inglés", "Sitio institucional"],
+      en: ["Language academy", "English", "Institutional site"],
+    },
+    stack: [], // TODO(oscar): tecnologías usadas.
+    links: {}, // TODO(oscar): { live: "https://..." }
+    featured: true,
+  },
 ];
 
 export const featuredProjects = projects.filter((project) => project.featured);

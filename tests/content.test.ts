@@ -76,6 +76,7 @@ describe("projects", () => {
       "Alma de Roseth",
       "Alma de Roseth App Móvil",
       "RentaCar",
+      "LLC",
     ]);
     expect(primaryProject.slug).toBe("tesoreria-iher");
     expect(projects.filter((project) => project.primary)).toHaveLength(1);

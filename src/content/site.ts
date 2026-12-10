@@ -46,16 +46,32 @@ export const site = {
   /** Muestra el indicador "Disponible para proyectos" en el hero. */
   availableForWork: true,
 
-  /**
-   * TODO(oscar): fotografía SIN FONDO para el hero (PNG o WebP con transparencia, vertical,
-   * recomendado 1200×1500 o mayor). Guárdala en /public/oscar-cutout.png y descomenta.
-   */
-  heroCutout: null as Photo | null,
-  // heroCutout: { src: "/oscar-cutout.png", width: 1200, height: 1500, alt: { es: "Oscar Girón", en: "Oscar Girón" } },
+  /** Fotografía sin fondo (PNG transparente) que se integra con el nombre en el hero. */
+  heroCutout: {
+    src: "/assets/personal/hero-oscar.png",
+    width: 1086,
+    height: 1448,
+    alt: { es: "Oscar Girón", en: "Oscar Girón" },
+  } as Photo | null,
 
-  /** TODO(oscar): foto editorial para "Sobre mí" (/public/oscar-about.jpg, vertical 4:5). */
-  aboutPhoto: null as Photo | null,
-  // aboutPhoto: { src: "/oscar-about.jpg", width: 1200, height: 1500, alt: { es: "Oscar Girón trabajando", en: "Oscar Girón at work" } },
+  /** Retrato editorial para "Sobre mí". */
+  aboutPhoto: {
+    src: "/assets/personal/portrait-oscar.png",
+    width: 1086,
+    height: 1448,
+    alt: { es: "Retrato de Oscar Girón", en: "Portrait of Oscar Girón" },
+  } as Photo | null,
+
+  /** Foto horizontal trabajando, usada en el manifiesto. */
+  deskPhoto: {
+    src: "/assets/personal/developer-oscar.png",
+    width: 1672,
+    height: 941,
+    alt: {
+      es: "Oscar Girón programando frente a dos monitores",
+      en: "Oscar Girón coding in front of two monitors",
+    },
+  } as Photo | null,
 
   interests: [
     { id: "buses", label: { es: "Buses", en: "Buses" }, note: { es: "rutas y diseño", en: "routes & design" } },
