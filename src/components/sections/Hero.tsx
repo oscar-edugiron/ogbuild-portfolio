@@ -1,8 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { ArrowDown } from "lucide-react";
-import { site, whatsappHref } from "@/content/site";
+import { ArrowDown, Download } from "lucide-react";
+import { cv, site, whatsappHref } from "@/content/site";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
 import { ActionLink } from "@/components/ui/ActionLink";
@@ -46,12 +46,12 @@ export function Hero() {
         const waiting = document.documentElement.classList.contains("intro");
         const intro = gsap
           .timeline({ defaults: { ease: "expo.out" }, paused: waiting })
-          .from(q("[data-hero-disc]"), { scale: 0, duration: 1.6 }, 0)
+          .from(q("[data-hero-disc-in]"), { scale: 0, duration: 1.6 }, 0)
           .from(q("[data-hero-line='1'] [data-hero-char]"), { yPercent: 120, duration: 1.3, stagger: 0.05 }, 0.15)
           .from(q("[data-hero-line='2'] [data-hero-char]"), { yPercent: 120, duration: 1.3, stagger: 0.05 }, 0.3)
-          .from(q("[data-hero-photo]"), { yPercent: 22, autoAlpha: 0, duration: 1.5 }, 0.4)
+          .from(q("[data-hero-photo-in]"), { yPercent: 22, autoAlpha: 0, duration: 1.5 }, 0.4)
           .to(strokes, { strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut", stagger: 0.1 }, 0.7)
-          .from(q("[data-hero-badge]"), { scale: 0, rotate: -120, duration: 1.4 }, 0.9)
+          .from(q("[data-hero-badge-in]"), { scale: 0, rotate: -120, duration: 1.4 }, 0.9)
           .from(q("[data-hero-note]"), { autoAlpha: 0, y: 14, duration: 1, stagger: 0.12 }, 1)
           .from(q("[data-hero-fade]"), { y: 24, opacity: 0, duration: 1.1, stagger: 0.07 }, 0.8)
           .from(q("[data-hero-stripes]"), { scaleX: 0, duration: 1.4, ease: "power4.inOut" }, 0.6);
@@ -59,6 +59,8 @@ export function Hero() {
         if (waiting) window.addEventListener("og:intro-done", start, { once: true });
 
         // Moderate parallax: the name splits apart, the portrait lags behind, the disc grows.
+        // These move the outer wrappers while the intro animates the inner ones, so scrolling
+        // back to the top always returns to the finished intro (the disc stays visible).
         const scroll = { trigger: root.current, start: "top top", end: "bottom top", scrub: 0.6 };
         gsap.to(q("[data-hero-line='1']"), { xPercent: -10, ease: "none", scrollTrigger: scroll });
         gsap.to(q("[data-hero-line='2']"), { xPercent: 10, ease: "none", scrollTrigger: scroll });
@@ -124,8 +126,10 @@ export function Hero() {
             data-intro
             data-hero-disc
             aria-hidden="true"
-            className="halftone absolute bottom-[6%] left-1/2 aspect-square w-[78vw] -translate-x-1/2 rounded-full bg-yellow md:left-[54%] md:w-[1.75em]"
-          />
+            className="absolute bottom-[6%] left-1/2 aspect-square w-[78vw] -translate-x-1/2 md:left-[54%] md:w-[1.75em]"
+          >
+            <div data-hero-disc-in className="halftone size-full rounded-full bg-yellow" />
+          </div>
 
           <h1 id="hero-title" aria-label={site.name} className="display absolute inset-0 leading-[0.8]">
             <span
@@ -151,12 +155,14 @@ export function Hero() {
             data-hero-photo
             className="absolute bottom-0 left-1/2 z-10 h-[76%] -translate-x-1/2 md:left-[54%] md:h-[92%]"
           >
-            <Cutout
-              photo={site.heroCutout}
-              alt={site.heroCutout ? pick(site.heroCutout.alt) : site.name}
-              pendingLabel={t.hero.photoPending}
-              pendingHint={t.hero.photoHint}
-            />
+            <div data-hero-photo-in className="h-full">
+              <Cutout
+                photo={site.heroCutout}
+                alt={site.heroCutout ? pick(site.heroCutout.alt) : site.name}
+                pendingLabel={t.hero.photoPending}
+                pendingHint={t.hero.photoHint}
+              />
+            </div>
           </div>
 
           <div
@@ -164,7 +170,9 @@ export function Hero() {
             data-hero-badge
             className="absolute right-[2%] top-[4%] z-30 w-[clamp(5.5rem,10vw,9rem)] text-[clamp(0.55rem,0.9vw,0.85rem)] md:right-[6%]"
           >
-            <RotatingBadge text={`${t.manifesto.tape} • ${site.initials} • ${site.route} • `.toUpperCase()} center={site.initials} />
+            <div data-hero-badge-in>
+              <RotatingBadge text={`${t.manifesto.tape} • ${site.initials} • ${site.route} • `.toUpperCase()} center={site.initials} />
+            </div>
           </div>
 
           <div
@@ -204,6 +212,15 @@ export function Hero() {
               icon={<ArrowDown className="size-4 transition-transform duration-500 group-hover:translate-y-1" />}
             >
               {t.hero.ctaWork}
+            </ActionLink>
+            <ActionLink
+              href={cv.href}
+              download={cv.fileName}
+              srNote={cv.size}
+              variant="outline"
+              icon={<Download className="size-4 transition-transform duration-500 group-hover:translate-y-0.5" />}
+            >
+              {t.cv}
             </ActionLink>
           </div>
         </div>

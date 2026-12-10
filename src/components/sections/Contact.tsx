@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Check, Copy, MessageCircle, Phone } from "lucide-react";
-import { mailtoHref, site, telHref, whatsappHref } from "@/content/site";
+import { ArrowUpRight, Check, Copy, Download, MessageCircle, Phone } from "lucide-react";
+import { cv, mailtoHref, site, telHref, whatsappHref } from "@/content/site";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { MaskedLines } from "@/components/ui/MaskedLines";
@@ -87,7 +87,7 @@ export function Contact() {
                 aria-hidden="true"
               />
             </a>
-            <div className="mt-4 grid gap-3 sm:grid-cols-3">
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <button type="button" onClick={copyEmail} className={contactButton}>
                 {copied ? <Check className="size-5 text-yellow" aria-hidden="true" /> : <Copy className="size-5" aria-hidden="true" />}
                 <span aria-live="polite">{copied ? t.contact.copied : t.contact.copy}</span>
@@ -101,6 +101,12 @@ export function Contact() {
                 <Phone className="size-5" aria-hidden="true" />
                 <span>
                   {t.contact.call} <span className="text-muted group-hover:text-current">{site.phone}</span>
+                </span>
+              </a>
+              <a href={cv.href} download={cv.fileName} className={contactButton}>
+                <Download className="size-5 transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true" />
+                <span>
+                  {t.cv} <span className="text-muted group-hover:text-current">{cv.size}</span>
                 </span>
               </a>
             </div>

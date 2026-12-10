@@ -12,6 +12,7 @@ const es = {
     description:
       "Portafolio de Oscar Girón, desarrollador de software hondureño y estudiante de Ingeniería en Ciencias de la Computación. Sistemas administrativos, sitios web y aplicaciones móviles.",
   },
+  cv: "Descargar CV",
   a11y: {
     skip: "Saltar al contenido",
     openMenu: "Abrir menú",
@@ -148,6 +149,7 @@ const en: Dictionary = {
     description:
       "Portfolio of Oscar Girón, a Honduran software developer and Computer Science Engineering student. Admin systems, websites and mobile apps.",
   },
+  cv: "Download CV",
   a11y: {
     skip: "Skip to content",
     openMenu: "Open menu",

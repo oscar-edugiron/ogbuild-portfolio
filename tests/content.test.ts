@@ -4,7 +4,7 @@ import { dictionaries } from "@/i18n/dictionaries";
 import { featuredProjects, primaryProject, projectPath, projects, secondaryProjects } from "@/content/projects";
 import { processSteps, services } from "@/content/services";
 import { skillGroups } from "@/content/skills";
-import { site } from "@/content/site";
+import { cv, site } from "@/content/site";
 import { certificates } from "@/content/certificates";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -186,6 +186,10 @@ describe("public files", () => {
       expect(exists(c.file), c.file).toBe(true);
       expect(exists(c.preview.src), c.preview.src).toBe(true);
     }
+  });
+
+  it("ship the downloadable CV", () => {
+    expect(exists(cv.href)).toBe(true);
   });
 
   it("ship a photo for every interest ticket", () => {

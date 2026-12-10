@@ -200,6 +200,9 @@ export const site = {
   ] satisfies SocialLink[],
 } as const;
 
+/** CV descargable (public/cv). */
+export const cv = { href: "/cv/CV-Oscar-Giron.pdf", fileName: "CV-Oscar-Giron.pdf", size: "PDF · 73 KB" } as const;
+
 export const whatsappHref = `https://wa.me/${site.phoneE164}`;
 export const telHref = `tel:+${site.phoneE164}`;
 export const mailtoHref = `mailto:${site.email}`;
