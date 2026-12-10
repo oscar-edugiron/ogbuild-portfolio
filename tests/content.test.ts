@@ -5,6 +5,9 @@ import { featuredProjects, primaryProject, projectPath, projects, secondaryProje
 import { processSteps, services } from "@/content/services";
 import { skillGroups } from "@/content/skills";
 import { site } from "@/content/site";
+import { certificates } from "@/content/certificates";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { parseRich, stripRich } from "@/lib/rich";
 
 /** Returns the dotted path of every leaf in an object. */
@@ -172,5 +175,20 @@ describe("parseRich", () => {
 
   it("strips markers for plain text", () => {
     expect(stripRich("Código con *criterio*")).toBe("Código con criterio");
+  });
+});
+
+describe("public files", () => {
+  const exists = (src: string) => existsSync(join(process.cwd(), "public", src));
+
+  it("ship every certificate and its preview", () => {
+    for (const c of certificates) {
+      expect(exists(c.file), c.file).toBe(true);
+      expect(exists(c.preview.src), c.preview.src).toBe(true);
+    }
+  });
+
+  it("ship a photo for every interest ticket", () => {
+    for (const interest of site.interests) expect(exists(interest.photo.src), interest.photo.src).toBe(true);
   });
 });

@@ -1,6 +1,7 @@
 "use client";
 
 import { skillGroups } from "@/content/skills";
+import { Certificates } from "@/components/skills/Certificates";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { Marquee } from "@/components/ui/Marquee";
 import { Note } from "@/components/ui/Note";
@@ -56,6 +57,8 @@ export function Skills() {
           </div>
         ))}
       </div>
+
+      <Certificates />
     </section>
   );
 }

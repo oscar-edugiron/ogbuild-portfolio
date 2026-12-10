@@ -19,6 +19,8 @@ export type Interest = {
   id: "buses" | "food" | "tech" | "gym" | "code";
   label: Localized;
   note: Localized;
+  /** Photo printed on the ticket; `contain` for cut-out images with transparency. */
+  photo: Photo & { fit?: "cover" | "contain"; position?: string };
 };
 
 /** A photo with its story, shown as a ticket in «Fuera del código». */
@@ -125,11 +127,65 @@ export const site = {
   ] satisfies LifePhoto[],
 
   interests: [
-    { id: "buses", label: { es: "Buses", en: "Buses" }, note: { es: "rutas y diseño", en: "routes & design" } },
-    { id: "food", label: { es: "Comida", en: "Food" }, note: { es: "siempre hay hambre", en: "always hungry" } },
-    { id: "tech", label: { es: "Tecnología", en: "Tech" }, note: { es: "lo nuevo primero", en: "new stuff first" } },
-    { id: "gym", label: { es: "Gimnasio", en: "Gym" }, note: { es: "disciplina diaria", en: "daily discipline" } },
-    { id: "code", label: { es: "Programación", en: "Coding" }, note: { es: "ideas → software", en: "ideas → software" } },
+    {
+      id: "buses",
+      label: { es: "Buses", en: "Buses" },
+      note: { es: "rutas y diseño", en: "routes & design" },
+      photo: {
+        src: "/assets/personal/buses.webp",
+        width: 1448,
+        height: 1086,
+        position: "35% 50%",
+        alt: { es: "Bus de dos pisos amarillo y azul", en: "Yellow and blue double-decker coach" },
+      },
+    },
+    {
+      id: "food",
+      label: { es: "Comida", en: "Food" },
+      note: { es: "siempre hay hambre", en: "always hungry" },
+      photo: {
+        src: "/assets/interests/comida.webp",
+        width: 960,
+        height: 720,
+        alt: { es: "Plato de sopa de res con elote, yuca y tortillas", en: "Bowl of beef soup with corn, cassava and tortillas" },
+      },
+    },
+    {
+      id: "tech",
+      label: { es: "Tecnología", en: "Tech" },
+      note: { es: "lo nuevo primero", en: "new stuff first" },
+      photo: {
+        src: "/assets/interests/tecnologia.webp",
+        width: 960,
+        height: 960,
+        fit: "contain",
+        alt: { es: "Gabinete de computadora abierto", en: "Open computer case" },
+      },
+    },
+    {
+      id: "gym",
+      label: { es: "Gimnasio", en: "Gym" },
+      note: { es: "disciplina diaria", en: "daily discipline" },
+      photo: {
+        src: "/assets/interests/gimnasio.webp",
+        width: 720,
+        height: 960,
+        position: "50% 25%",
+        alt: { es: "Oscar Girón en el gimnasio", en: "Oscar Girón at the gym" },
+      },
+    },
+    {
+      id: "code",
+      label: { es: "Programación", en: "Coding" },
+      note: { es: "ideas → software", en: "ideas → software" },
+      photo: {
+        src: "/assets/interests/programacion.webp",
+        width: 960,
+        height: 720,
+        position: "40% 50%",
+        alt: { es: "Monitor con código en un editor", en: "Monitor showing code in an editor" },
+      },
+    },
   ] satisfies Interest[],
 
   socials: [

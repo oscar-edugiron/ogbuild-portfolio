@@ -111,6 +111,9 @@ const es = {
     label: "Stack",
     title: ["Caja de", "*herramientas*"],
     note: "y la lista sigue creciendo",
+    certificates: "Certificados",
+    certificatesNote: "abonos de la ruta",
+    viewCertificate: "Ver certificado",
   },
   services: {
     label: "Servicios",
@@ -244,6 +247,9 @@ const en: Dictionary = {
     label: "Stack",
     title: ["The", "*toolbox*"],
     note: "and the list keeps growing",
+    certificates: "Certificates",
+    certificatesNote: "passes along the route",
+    viewCertificate: "View certificate",
   },
   services: {
     label: "Services",

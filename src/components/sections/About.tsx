@@ -125,10 +125,26 @@ export function About() {
                   key={interest.id}
                   className={`ticket group relative flex min-w-[13rem] flex-1 items-stretch transition-transform duration-500 ease-[var(--ease-expo)] hover:-translate-y-2 hover:rotate-0 ${ticketStyles[index % ticketStyles.length]}`}
                 >
-                  <div className="flex flex-1 flex-col justify-between gap-6 p-5">
+                  <div className="flex flex-1 flex-col justify-between gap-5 p-4 md:p-5">
                     <div className="meta flex items-center justify-between opacity-70">
                       <span>Nº {String(index + 1).padStart(3, "0")}</span>
                       <span>{site.initials}·{site.route}</span>
+                    </div>
+                    <div
+                      className={`relative aspect-[4/3] overflow-hidden ring-2 sm:aspect-[4/5] ring-current ${
+                        interest.photo.fit === "contain" ? "halftone bg-yellow" : "bg-ink"
+                      }`}
+                    >
+                      <Image
+                        src={interest.photo.src}
+                        alt={pick(interest.photo.alt)}
+                        fill
+                        sizes="(min-width: 1024px) 15vw, (min-width: 640px) 40vw, 80vw"
+                        style={{ objectPosition: interest.photo.position }}
+                        className={`transition-transform duration-[1200ms] ease-[var(--ease-expo)] motion-safe:group-hover:scale-[1.06] ${
+                          interest.photo.fit === "contain" ? "object-contain p-3" : "object-cover"
+                        }`}
+                      />
                     </div>
                     <div>
                       <p className="display text-4xl leading-none">{pick(interest.label)}</p>
