@@ -1,31 +1,51 @@
+"use client";
+
+import { useLocale } from "@/i18n/LocaleProvider";
 import { MaskedLines } from "./MaskedLines";
 
 type Props = {
   index: string;
   label: string;
   title: readonly string[];
-  /** Optional text shown under the label (desktop) / under the title (mobile). */
-  aside?: React.ReactNode;
   id?: string;
+  /** Short text beside the title on large screens. */
+  aside?: React.ReactNode;
+  /** Annotation or graphic placed over the title. */
+  children?: React.ReactNode;
 };
 
-export function SectionHeading({ index, label, title, aside, id }: Props) {
+/** Section opener styled as a bus-stop sign: stop badge, label, rule and a monumental title. */
+export function SectionHeading({ index, label, title, id, aside, children }: Props) {
+  const { t } = useLocale();
+
   return (
-    <header className="grid gap-y-6 border-t border-line pt-5 md:grid-cols-12 md:gap-x-6">
-      <div className="flex flex-col justify-between gap-6 md:col-span-3">
-        <p className="meta text-muted">
-          <span className="text-faint">({index})</span> <span>{label}</span>
-        </p>
-        {aside ? <div className="hidden max-w-[16rem] text-sm text-muted md:block">{aside}</div> : null}
+    <header className="relative">
+      <div data-reveal="up" className="meta flex items-center gap-3">
+        <span className="sign badge px-2 py-1 text-[0.8rem] tracking-normal">P{index}</span>
+        <span>
+          {t.route.stop} {index} <span className="text-muted">— {label}</span>
+        </span>
+        <span className="h-px flex-1 bg-rule" />
+        <span className="hidden text-muted sm:inline">
+          {t.route.label} 504
+        </span>
       </div>
-      <h2
-        id={id}
-        data-reveal="lines"
-        className="display text-[clamp(3rem,9vw,9.5rem)] leading-[0.86] md:col-span-9"
-      >
-        <MaskedLines lines={title} lineClassNames={["", "md:pl-[8vw]"]} />
-      </h2>
-      {aside ? <div className="max-w-md text-sm text-muted md:hidden">{aside}</div> : null}
+
+      <div className="mt-8 grid items-end gap-8 md:mt-10 lg:grid-cols-12">
+        <h2
+          id={id}
+          data-reveal="lines"
+          className={`display text-[clamp(3.75rem,10.5vw,11.5rem)] leading-[0.82] ${aside ? "lg:col-span-9" : "lg:col-span-12"}`}
+        >
+          <MaskedLines lines={title} lineClassNames={["", "pl-[0.6em]"]} />
+        </h2>
+        {aside ? (
+          <div data-reveal="up" className="max-w-xs text-[0.98rem] leading-relaxed text-muted lg:col-span-3 lg:pb-4">
+            {aside}
+          </div>
+        ) : null}
+      </div>
+      {children}
     </header>
   );
 }

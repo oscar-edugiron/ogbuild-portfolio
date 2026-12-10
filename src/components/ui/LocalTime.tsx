@@ -25,7 +25,7 @@ export function LocalTime({ className = "" }: { className?: string }) {
 
   return (
     <time className={`tabular-nums ${className}`} suppressHydrationWarning>
-      {time ?? "--:--"} <span className="text-faint">GMT−6</span>
+      {time ?? "--:--"} <span className="opacity-60">GMT−6</span>
     </time>
   );
 }

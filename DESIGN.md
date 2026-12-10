@@ -1,62 +1,59 @@
-# Dirección visual — Óscar Girón / Portafolio
+# Dirección artística — OG / Ideas en movimiento
 
-## Concepto: "Índice editorial"
+## Lectura de las referencias (qué tomamos, qué no)
 
-El sitio se lee como el índice de una revista técnica impresa sobre papel oscuro:
-tipografía enorme y condensada, retículas visibles a través de líneas finas (hairlines),
-etiquetas monoespaciadas que funcionan como metadatos y un único acento verde lima
-usado con disciplina. Nada de tarjetas flotantes, sombras, gradientes decorativos ni
-esquinas redondeadas: la estructura la dan la tipografía, el espacio y las líneas.
+| Referencia                     | Lo que funciona                                                                 | Cómo lo traducimos (sin copiar)                                              |
+| ------------------------------ | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| landonorris.com / landing.love | Retrato recortado como eje, tipografía gigante en capas, firma manuscrita, texturas de líneas topográficas, fotos editoriales dispersas con pies de foto diminutos | Retrato recortado entre las dos palabras del nombre; anotaciones a mano en lugar de firma; **líneas de rutas de bus** en lugar de curvas topográficas |
+| daddyyankee.com                | Campo de color plano y saturado, marca personal a escala monumental detrás del retrato | Planos amarillos completos alternados con negro y marfil; la marca **OG** aparece como sello y como cierre gigante en el footer |
+| Awwwards / Godly               | Ritmo editorial, transiciones entre secciones, listas tipográficas con vista previa al pasar el cursor | Transición con panel amarillo que se expande; lista de proyectos con vista previa que sigue el cursor |
+
+## Concepto: "Ideas en movimiento"
+
+El sitio es un **recorrido en bus**. Cada sección es una **parada** de la "Ruta OG 504"
+(504 es el código telefónico de Honduras). El lenguaje gráfico sale de la señalética del
+transporte: rótulos de ruta, números de parada, líneas de recorrido, boletos y el amarillo
+de los buses. Encaja con lo que Oscar es: hondureño, apasionado por los buses y por mover
+ideas desde el código.
 
 ## Paleta
 
-| Token        | Valor                       | Uso                                         |
-| ------------ | --------------------------- | ------------------------------------------- |
-| `bg`         | `#111211`                   | Fondo: negro con un leve tinte grafito       |
-| `surface`    | `#171817`                   | Paneles de imagen / placeholders             |
-| `raise`      | `#1e1f1d`                   | Estados hover sutiles                        |
-| `ink`        | `#ecebe5`                   | Texto principal (blanco cálido, no puro)     |
-| `muted`      | `#8f908a`                   | Texto secundario (contraste AA sobre `bg`)   |
-| `faint`      | `#5d5e59`                   | Detalles, números de índice                  |
-| `line`       | `rgb(236 235 229 / .12)`    | Retícula y separadores de 1px                |
-| `lime`       | `#cbee7e`                   | Acento: estados, punto final, CTA, selección |
+| Token    | Valor     | Uso                                                       |
+| -------- | --------- | --------------------------------------------------------- |
+| `yellow` | `#FFD600` | Color de marca. Planos completos, subrayados, sellos      |
+| `ink`    | `#141414` | Negro principal: texto sobre claros, fondos oscuros       |
+| `ivory`  | `#F4F1E8` | Marfil: fondos claros, texto sobre negro                  |
+| `ash`    | `#2A2A28` | Superficies sobre negro                                    |
+| `stone`  | `#6E6B63` | Texto secundario sobre marfil                              |
+| `fog`    | `#A3A096` | Texto secundario sobre negro                               |
 
-Regla del acento: el lima aparece como máximo en 1–2 puntos por pantalla
-(el punto de "Girón.", el CTA principal, el indicador de disponibilidad, hovers).
+Ritmo de fondos: **marfil** (hero) → **amarillo** (manifiesto) → **negro** (proyectos) →
+**marfil** (sobre mí) → **negro** (stack) → **amarillo** (servicios) → **negro** (contacto).
 
 ## Tipografía
 
-- **Display — Bricolage Grotesque** (variable, eje de ancho al 75 %): titulares
-  condensados, peso 600, interletrado negativo (−0.04em), interlineado 0.82–0.9.
-- **Acento editorial — Instrument Serif itálica**: palabras puntuales dentro de los
-  titulares y frases (marcadas con `*asteriscos*` en los textos) para el contraste
-  editorial serif/sans.
-- **Texto — Geist**: párrafos, 16–20 px, interlineado cómodo.
-- **Metadatos — Geist Mono**: etiquetas en mayúsculas, 11–12 px, tracking amplio,
-  numeración de secciones `(01)`.
+- **Big Shoulders** (900, opsz 72) — display condensada de señalética urbana. Nombre, titulares, números de parada.
+- **Archivo** (variable, ejes `wdth` y `wght`) — texto legible; en versión expandida (`wdth 125`, 800) para rótulos cortos.
+- **Caveat** (600) — anotaciones manuscritas con flechas dibujadas a mano. Máximo 1–2 por sección.
+- **Geist Mono** — metadatos de ruta: `PARADA 02`, horas, coordenadas.
 
-## Retícula y ritmo
+## Elementos gráficos propios
 
-- 12 columnas, márgenes laterales 20 / 32 / 48 px, ancho máximo 1680 px.
-- Cada sección abre con una línea superior, su número `(0X)` y etiqueta en mono a la
-  izquierda (3 columnas) y el titular en display a la derecha (9 columnas).
-- Proyectos en zig‑zag: imagen de 8 columnas alternando lado, texto de 4 columnas.
-- Espaciado vertical generoso (112–160 px entre secciones).
+- **Líneas de ruta**: trazos SVG con paradas circulares que se dibujan al hacer scroll.
+- **Indicador de recorrido**: barra vertical fija (escritorio) con las 6 paradas y el progreso.
+- **Rótulo de ruta**: etiqueta tipo letrero de bus (`RUTA 504 · OG`).
+- **Boletos**: los intereses (buses, comida, tecnología, gimnasio, programación) como boletos girados.
+- **Texturas**: grano fotográfico, trama de puntos (halftone) sobre amarillo, retícula fina sobre marfil.
 
 ## Movimiento
 
-- Entrada del hero: las líneas del nombre suben desde una máscara (`expo.out`),
-  la regla horizontal se dibuja de izquierda a derecha, los metadatos aparecen
-  escalonados.
-- Scroll: titulares por líneas enmascaradas, bloques con fundido + desplazamiento
-  corto, imágenes de proyecto reveladas con `clip-path` y leve escala.
-- Hover de proyectos: zoom lento de la imagen y etiqueta que sigue al cursor
-  (solo punteros finos).
-- `prefers-reduced-motion: reduce` desactiva todas las animaciones GSAP y las
-  transiciones CSS; el contenido se muestra completo desde el inicio.
+- Entrada del hero: el plano amarillo crece, el retrato sube, las letras del nombre entran escalonadas, las anotaciones se dibujan.
+- Parallax moderado: las dos palabras del nombre se separan horizontalmente, el retrato sube más lento.
+- Transición a proyectos: panel amarillo que se expande desde los márgenes mientras dos cintas de texto se desplazan en sentidos opuestos; el manifiesto se "enciende" palabra por palabra.
+- Proyectos: vista previa que sigue al cursor, revelado con `clip-path`.
+- `prefers-reduced-motion: reduce`: sin GSAP ni transiciones; todo el contenido visible.
 
 ## Lo que se evita
 
-- Gradientes de color, glassmorphism, sombras difusas, tarjetas con borde redondeado.
-- Barras o porcentajes de habilidades, estadísticas o testimonios inventados.
-- Iconografía decorativa en exceso: Lucide solo para flechas y controles.
+Tarjetas repetidas, gradientes de color, glassmorphism, sombras difusas, iconos decorativos
+en exceso, estadísticas o testimonios inventados.

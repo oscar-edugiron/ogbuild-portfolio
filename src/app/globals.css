@@ -1,34 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #111211;
-  --color-surface: #171817;
-  --color-raise: #1e1f1d;
-  --color-ink: #ecebe5;
-  --color-muted: #8f908a;
-  --color-faint: #5d5e59;
-  --color-line: rgb(236 235 229 / 0.12);
-  --color-line-strong: rgb(236 235 229 / 0.24);
-  --color-lime: #cbee7e;
-  --color-lime-ink: #10120c;
+  --color-yellow: #ffd600;
+  --color-ink: #141414;
+  --color-ivory: #f4f1e8;
+  --color-ash: #2a2a28;
+  --color-stone: #6e6b63;
+  --color-fog: #a3a096;
 
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-shoulders), "Arial Narrow", ui-sans-serif, sans-serif;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
-  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+  --font-hand: var(--font-caveat), "Segoe Print", cursive;
 }
 
 @layer base {
   html {
-    background-color: var(--color-bg);
+    background-color: var(--color-ink);
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
   }
 
   body {
@@ -37,17 +32,17 @@
   }
 
   ::selection {
-    background-color: var(--color-lime);
-    color: var(--color-lime-ink);
+    background-color: var(--color-yellow);
+    color: var(--color-ink);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-lime);
+    outline: 2px solid currentColor;
     outline-offset: 3px;
   }
 
   [id] {
-    scroll-margin-top: 5rem;
+    scroll-margin-top: 4rem;
   }
 }
 
@@ -55,6 +50,111 @@
   html {
     scroll-behavior: smooth;
   }
+}
+
+/* ---------- Section themes ---------- */
+
+[data-theme="light"] {
+  --fg: var(--color-ink);
+  --fg-muted: var(--color-stone);
+  --rule: rgb(20 20 20 / 0.16);
+  background-color: var(--color-ivory);
+  color: var(--fg);
+}
+
+[data-theme="dark"] {
+  --fg: var(--color-ivory);
+  --fg-muted: var(--color-fog);
+  --rule: rgb(244 241 232 / 0.16);
+  background-color: var(--color-ink);
+  color: var(--fg);
+}
+
+[data-theme="yellow"] {
+  --fg: var(--color-ink);
+  --fg-muted: rgb(20 20 20 / 0.66);
+  --rule: rgb(20 20 20 / 0.22);
+  background-color: var(--color-yellow);
+  color: var(--fg);
+}
+
+/* Theme-aware roles: strong (badges, solid buttons) and accent (emphasised words). */
+[data-theme="light"] {
+  --strong-bg: var(--color-ink);
+  --strong-fg: var(--color-yellow);
+  --accent-fill: var(--color-ink);
+  --accent-mark: var(--color-yellow);
+  --accent-stroke: 0;
+  --strong-hover-bg: var(--color-yellow);
+  --outline-hover-fg: var(--color-ivory);
+}
+
+[data-theme="dark"] {
+  --strong-bg: var(--color-yellow);
+  --strong-fg: var(--color-ink);
+  --accent-fill: var(--color-yellow);
+  --accent-mark: transparent;
+  --accent-stroke: 0;
+  --strong-hover-bg: var(--color-ivory);
+  --outline-hover-fg: var(--color-ink);
+}
+
+[data-theme="yellow"] {
+  --strong-bg: var(--color-ink);
+  --strong-fg: var(--color-yellow);
+  --accent-fill: transparent;
+  --accent-mark: transparent;
+  --accent-stroke: 0.028em;
+  --strong-hover-bg: var(--color-ivory);
+  --outline-hover-fg: var(--color-yellow);
+}
+
+.accent {
+  font-style: normal;
+  color: var(--accent-fill);
+  -webkit-text-stroke: var(--accent-stroke) var(--fg);
+  background-image: linear-gradient(var(--accent-mark), var(--accent-mark));
+  background-repeat: no-repeat;
+  background-size: 100% 0.36em;
+  background-position: 0 86%;
+  box-decoration-break: clone;
+}
+
+.badge {
+  background-color: var(--strong-bg);
+  color: var(--strong-fg);
+}
+
+.btn-solid {
+  background-color: var(--strong-bg);
+  color: var(--strong-fg);
+}
+
+.btn-solid:hover {
+  background-color: var(--strong-hover-bg);
+  color: var(--color-ink);
+}
+
+.btn-outline {
+  box-shadow: inset 0 0 0 2px var(--fg);
+  color: var(--fg);
+}
+
+.btn-outline:hover {
+  background-color: var(--fg);
+  color: var(--outline-hover-fg);
+}
+
+@utility text-muted {
+  color: var(--fg-muted);
+}
+
+@utility border-rule {
+  border-color: var(--rule);
+}
+
+@utility bg-rule {
+  background-color: var(--rule);
 }
 
 /* ---------- Layout ---------- */
@@ -66,96 +166,145 @@
   padding-inline: 1.25rem;
 
   @media (width >= 48rem) {
-    padding-inline: 2rem;
+    padding-inline: 2.5rem;
   }
 
   @media (width >= 80rem) {
-    padding-inline: 3rem;
+    padding-inline: 5rem;
   }
 }
 
 /* ---------- Type ---------- */
 
-/* Condensed, tight display face. */
 @utility display {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-variation-settings: "wdth" 75, "opsz" 96;
-  letter-spacing: -0.04em;
+  font-weight: 900;
+  font-variation-settings: "opsz" 72;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
 }
 
-/* Small uppercase metadata labels. */
+/* Expanded heavy sans for short signage labels. */
+@utility sign {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-variation-settings: "wdth" 125;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
 @utility meta {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   line-height: 1.4;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
-/* Serif italic accent inside display text. */
-@utility em-serif {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  font-variation-settings: normal;
-  letter-spacing: -0.02em;
+@utility hand {
+  font-family: var(--font-hand);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
-/* Clips a line so its inner span can rise into view. */
+/* Marker-style highlight behind words. */
+@utility mark-yellow {
+  background-image: linear-gradient(var(--color-yellow), var(--color-yellow));
+  background-repeat: no-repeat;
+  background-size: 100% 0.42em;
+  background-position: 0 88%;
+  padding-inline: 0.06em;
+  box-decoration-break: clone;
+}
+
+/* Room above for accents (Ó, Í) and below for descenders. */
 @utility line-mask {
   display: block;
   overflow: hidden;
-  padding-block: 0.16em;
-  margin-block: -0.16em;
+  padding-top: 0.2em;
+  margin-top: -0.2em;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
 }
 
-/* Underline that draws in on hover. */
 @utility link-draw {
   background-image: linear-gradient(currentColor, currentColor);
   background-repeat: no-repeat;
   background-position: 100% 100%;
-  background-size: 0% 1px;
+  background-size: 0% 2px;
   transition: background-size 0.6s var(--ease-expo);
 
   &:hover,
   &:focus-visible {
     background-position: 0% 100%;
-    background-size: 100% 1px;
+    background-size: 100% 2px;
   }
 }
 
-/* ---------- Texture ---------- */
+/* ---------- Textures ---------- */
 
 .grain {
   pointer-events: none;
   position: fixed;
   inset: 0;
   z-index: 60;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.08;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Hairline grid used by project placeholders. */
-.hairline-grid {
-  background-color: var(--color-surface);
+.halftone {
+  background-image: radial-gradient(rgb(20 20 20 / 0.16) 1px, transparent 1.4px);
+  background-size: 9px 9px;
+}
+
+.paper-grid {
   background-image:
-    linear-gradient(var(--color-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
-  background-size: 48px 48px;
-  background-position: -1px -1px;
+    linear-gradient(rgb(20 20 20 / 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(20 20 20 / 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.night-grid {
+  background-image:
+    linear-gradient(rgb(244 241 232 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(244 241 232 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--color-ink) 0 12px,
+    var(--color-yellow) 12px 24px
+  );
+}
+
+/* Front word of the hero name: ivory fill with an ink outline, so it reads over the portrait. */
+.hero-outline {
+  color: var(--color-ivory);
+  -webkit-text-stroke: max(2px, 0.012em) var(--color-ink);
+  paint-order: stroke fill;
+}
+
+/* Bus ticket: two notches where the stub is torn off. */
+.ticket {
+  mask:
+    radial-gradient(circle 10px at calc(100% - 4rem) 0, transparent 9.5px, #000 10px) top / 100% 51% no-repeat,
+    radial-gradient(circle 10px at calc(100% - 4rem) 100%, transparent 9.5px, #000 10px) bottom / 100% 51% no-repeat;
 }
 
 /* ---------- Motion ---------- */
 
 /*
- * The inline script in <head> adds .motion when the visitor allows animation.
- * Intro elements stay hidden until GSAP reveals them; the fallback animation
- * shows them anyway if scripts fail to run.
+ * The inline script in <head> adds .motion when animation is allowed.
+ * Intro elements stay hidden until GSAP reveals them; the fallback shows
+ * them anyway if scripts never run.
  */
 html.motion [data-intro] {
   visibility: hidden;
-  animation: intro-fallback 0s 3.5s forwards;
+  animation: intro-fallback 0s 4s forwards;
 }
 
 @keyframes intro-fallback {
@@ -164,25 +313,34 @@ html.motion [data-intro] {
   }
 }
 
-@keyframes pulse-dot {
-  0% {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  70%,
-  100% {
-    transform: scale(2.6);
-    opacity: 0;
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
   }
 }
 
-.pulse-dot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: inherit;
-  animation: pulse-dot 2.2s var(--ease-expo) infinite;
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.badge-spin {
+  animation: spin 22s linear infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+.blink {
+  animation: blink 1.4s steps(1) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -193,5 +351,11 @@ html.motion [data-intro] {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .marquee-track,
+  .badge-spin,
+  .blink {
+    animation: none !important;
   }
 }

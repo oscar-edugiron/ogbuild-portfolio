@@ -1,10 +1,29 @@
 "use client";
 
 import Image from "next/image";
-import { site } from "@/content/site";
+import { Bus, Code2, Cpu, Dumbbell, UtensilsCrossed, type LucideIcon } from "lucide-react";
+import { site, type Interest } from "@/content/site";
 import { useLocale } from "@/i18n/LocaleProvider";
+import { Note } from "@/components/ui/Note";
 import { Rich } from "@/components/ui/Rich";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+
+const icons: Record<Interest["id"], LucideIcon> = {
+  buses: Bus,
+  food: UtensilsCrossed,
+  tech: Cpu,
+  gym: Dumbbell,
+  code: Code2,
+};
+
+/** Rotation and colour per ticket, so the strip looks hand-placed rather than gridded. */
+const ticketStyles = [
+  "-rotate-3 bg-yellow text-ink",
+  "rotate-2 bg-ink text-ivory",
+  "-rotate-1 bg-ivory text-ink ring-2 ring-inset ring-ink",
+  "rotate-3 bg-yellow text-ink",
+  "-rotate-2 bg-ink text-yellow",
+];
 
 export function About() {
   const { t, pick } = useLocale();
@@ -15,68 +34,112 @@ export function About() {
     [facts.studies, facts.studiesValue],
     [facts.university, site.university ?? t.about.pending, !site.university],
     [facts.focus, facts.focusValue],
-    [facts.status, facts.statusOpen],
   ];
 
   return (
-    <section id="about" aria-labelledby="about-title" className="shell py-28 md:py-40">
-      <SectionHeading id="about-title" index="02" label={t.about.label} title={t.about.title} />
+    <section
+      id="about"
+      data-theme="light"
+      data-stop="about"
+      aria-labelledby="about-title"
+      className="paper-grid relative overflow-hidden py-28 md:py-40"
+    >
+      <div className="shell">
+        <SectionHeading id="about-title" index="02" label={t.about.label} title={t.about.title} />
 
-      <div className="mt-16 grid gap-14 md:mt-24 md:grid-cols-12 md:gap-x-6">
-        <div className="md:col-span-4">
-          <figure className="md:sticky md:top-28">
-            <div data-reveal="clip" className="relative aspect-[4/5] overflow-hidden bg-surface">
-              <div data-clip-inner className="absolute inset-0">
-                {site.portrait ? (
-                  <Image
-                    src={site.portrait.src}
-                    alt={pick(site.portrait.alt)}
-                    fill
-                    sizes="(min-width: 768px) 33vw, 100vw"
-                    className="object-cover grayscale"
-                  />
-                ) : (
-                  <div className="hairline-grid absolute inset-0 flex items-end p-4" role="img" aria-label={t.about.portraitPending}>
-                    <span
-                      aria-hidden="true"
-                      className="display absolute inset-0 flex items-center justify-center text-[clamp(7rem,18vw,16rem)] leading-none text-transparent [-webkit-text-stroke:1px_var(--color-line-strong)]"
-                    >
-                      {site.initials}
-                    </span>
-                    <span className="meta relative flex items-center gap-2 text-faint">
-                      <span className="size-1.5 bg-lime" />
-                      {t.about.portraitPending}
-                    </span>
-                  </div>
-                )}
+        <div className="mt-16 grid gap-16 md:mt-24 lg:grid-cols-12 lg:gap-x-10">
+          {/* Pinned print with tape */}
+          <figure className="relative mx-auto w-full max-w-md lg:col-span-5 lg:mx-0" data-parallax="0.06">
+            <div className="relative -rotate-2 bg-ivory p-3 shadow-[0_1px_0_rgb(20_20_20/0.2)] ring-2 ring-ink">
+              <div data-reveal="clip" className="relative aspect-[4/5] overflow-hidden bg-ink">
+                <div data-clip-inner className="absolute inset-0">
+                  {site.aboutPhoto ? (
+                    <Image
+                      src={site.aboutPhoto.src}
+                      alt={pick(site.aboutPhoto.alt)}
+                      fill
+                      sizes="(min-width: 1024px) 34vw, 90vw"
+                      className="object-cover"
+                    />
+                  ) : (
+                    <div className="halftone absolute inset-0 flex items-end bg-yellow p-4" role="img" aria-label={t.about.photoPending}>
+                      <span
+                        aria-hidden="true"
+                        className="display absolute inset-0 flex items-center justify-center text-[clamp(8rem,20vw,16rem)] leading-none text-ink"
+                      >
+                        {site.initials}
+                      </span>
+                      <span className="meta relative bg-ink px-2 py-1 text-yellow">{t.about.photoPending}</span>
+                    </div>
+                  )}
+                </div>
               </div>
+              <figcaption className="hand mt-2 flex justify-between px-1 text-2xl">
+                <span>{site.firstName}</span>
+                <span>{pick(site.country)}</span>
+              </figcaption>
+              <span aria-hidden="true" className="absolute -top-4 left-8 h-8 w-24 -rotate-6 bg-yellow/80" />
+              <span aria-hidden="true" className="absolute -bottom-3 right-6 h-8 w-20 rotate-12 bg-yellow/80" />
             </div>
-            <figcaption className="meta mt-3 flex justify-between text-faint">
-              <span>{site.name}</span>
-              <span>{pick(site.country)}</span>
-            </figcaption>
           </figure>
+
+          <div className="lg:col-span-7">
+            <p data-reveal="up" className="text-[clamp(1.75rem,3.1vw,3rem)] font-extrabold leading-[1.08] tracking-[-0.02em]">
+              <Rich text={t.about.lead} />
+            </p>
+
+            <div data-reveal="stagger" className="mt-10 grid gap-6 text-[1.05rem] leading-relaxed text-muted md:grid-cols-2 md:gap-x-10">
+              {t.about.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+
+            <dl data-reveal="stagger" className="mt-12 border-t-2 border-ink">
+              {rows.map(([term, value, pending]) => (
+                <div key={term} className="grid grid-cols-[8rem_1fr] gap-4 border-b border-rule py-3.5 md:grid-cols-[11rem_1fr]">
+                  <dt className="meta pt-1 text-muted">{term}</dt>
+                  <dd className={`sign text-[0.95rem] ${pending ? "opacity-40" : ""}`}>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
 
-        <div className="md:col-span-8 lg:col-span-7 lg:col-start-6">
-          <p data-reveal="up" className="display text-[clamp(1.9rem,3.6vw,3.4rem)] leading-[1.02] tracking-[-0.03em]">
-            <Rich text={t.about.lead} emClassName="em-serif text-lime" />
-          </p>
-
-          <div data-reveal="stagger" className="mt-12 grid gap-6 text-[1.02rem] leading-relaxed text-muted md:grid-cols-2 md:gap-x-10">
-            {t.about.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
+        {/* Interests as bus tickets */}
+        <div className="mt-28 md:mt-36">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <p data-reveal="up" className="display text-[clamp(2.5rem,5vw,4.5rem)] leading-none">
+              {t.about.interestsLabel}
+            </p>
+            <Note arrow="down-left" arrowPosition="after" className="text-3xl" arrowClassName="w-16 translate-y-4">
+              {t.about.interestsNote}
+            </Note>
           </div>
-
-          <dl data-reveal="stagger" className="mt-16 border-t border-line">
-            {rows.map(([term, value, pending]) => (
-              <div key={term} className="grid grid-cols-[8rem_1fr] gap-4 border-b border-line py-4 md:grid-cols-[12rem_1fr]">
-                <dt className="meta pt-0.5 text-faint">{term}</dt>
-                <dd className={pending ? "text-faint" : "text-ink"}>{value}</dd>
-              </div>
-            ))}
-          </dl>
+          <ul data-reveal="stagger" className="mt-10 flex flex-wrap gap-4 md:gap-5">
+            {site.interests.map((interest, index) => {
+              const Icon = icons[interest.id];
+              return (
+                <li
+                  key={interest.id}
+                  className={`ticket group relative flex min-w-[13rem] flex-1 items-stretch transition-transform duration-500 ease-[var(--ease-expo)] hover:-translate-y-2 hover:rotate-0 ${ticketStyles[index % ticketStyles.length]}`}
+                >
+                  <div className="flex flex-1 flex-col justify-between gap-6 p-5">
+                    <div className="meta flex items-center justify-between opacity-70">
+                      <span>Nº {String(index + 1).padStart(3, "0")}</span>
+                      <span>{site.initials}·{site.route}</span>
+                    </div>
+                    <div>
+                      <p className="display text-4xl leading-none">{pick(interest.label)}</p>
+                      <p className="hand mt-1 text-xl opacity-80">{pick(interest.note)}</p>
+                    </div>
+                  </div>
+                  <div className="flex w-16 items-center justify-center border-l-2 border-dashed border-current/40">
+                    <Icon className="size-7 transition-transform duration-500 group-hover:scale-125" strokeWidth={1.75} aria-hidden="true" />
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </section>

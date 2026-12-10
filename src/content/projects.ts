@@ -3,33 +3,78 @@ import type { Localized } from "@/i18n/config";
 /**
  * Proyectos del portafolio.
  *
- * Para agregar un proyecto nuevo, añade un objeto al arreglo `projects`.
- * - `slug` debe ser único y en kebab-case.
- * - `image` es opcional: sin imagen se muestra un placeholder diseñado según `kind`.
+ * Para agregar uno, añade un objeto al arreglo `projects` (el orden es el de la página).
+ * - `slug` único y en kebab-case.
+ * - `primary: true` lo muestra como proyecto principal a gran tamaño (solo uno).
+ * - `image` opcional: sin imagen se dibuja un placeholder según `kind`.
  *   Guarda las imágenes en /public/projects/ (recomendado 1600×1000, .jpg o .webp).
- * - `links` vacíos muestran "Enlace pendiente".
- * - `featured: false` lo oculta de la sección de destacados sin borrarlo.
+ * - `featured: false` lo oculta sin borrarlo.
  */
 
-export type ProjectKind = "web" | "mobile" | "system";
+export type ProjectKind = "web" | "mobile" | "system" | "automation";
 
 export type Project = {
   slug: string;
   title: string;
+  /** Cliente o institución, si aplica. */
+  client?: string;
   kind: ProjectKind;
-  /** Línea corta: tipo de producto · sector. */
   category: Localized;
   summary: Localized;
-  /** Tecnologías confirmadas. Deja el arreglo vacío si aún no quieres mostrarlas. */
+  /** Funciones clave, cortas. */
+  highlights: Localized<string[]>;
+  /** Tecnologías confirmadas. Vacío = no se muestra. */
   stack: string[];
   /** TODO(oscar): año de realización, p. ej. "2025". */
   year?: string;
   image?: { src: string; alt: Localized };
   links: { live?: string; repo?: string };
   featured: boolean;
+  primary?: boolean;
 };
 
 export const projects: Project[] = [
+  {
+    slug: "tesoreria-iher",
+    title: "Tesorería IHER",
+    kind: "system",
+    category: {
+      es: "Sistema de tesorería institucional",
+      en: "Institutional treasury system",
+    },
+    summary: {
+      es: "Sistema integral de tesorería para el Instituto Hondureño de Educación por Radio. Permite gestionar estudiantes, pagos, matrículas, mora, cierres anuales y las operaciones de la tesorería institucional.",
+      en: "Comprehensive treasury system for the Honduran Institute of Radio Education (IHER). It manages students, payments, enrollments, overdue balances, annual closings and the institution's treasury operations.",
+    },
+    highlights: {
+      es: ["Estudiantes", "Pagos", "Matrículas", "Mora", "Cierres anuales", "Operaciones de tesorería"],
+      en: ["Students", "Payments", "Enrollments", "Overdue balances", "Annual closings", "Treasury operations"],
+    },
+    stack: [], // TODO(oscar): tecnologías usadas.
+    links: {},
+    featured: true,
+    primary: true,
+  },
+  {
+    slug: "digitalizacion-sar",
+    title: "Digitalización SAR",
+    kind: "automation",
+    category: {
+      es: "Automatización · Extracción de facturas",
+      en: "Automation · Invoice extraction",
+    },
+    summary: {
+      es: "Carga facturas en JPG y PNG, extrae sus datos con AWS Textract y genera archivos JSON. Además abre el navegador y completa automáticamente los campos del formulario de validación del SAR.",
+      en: "Uploads JPG and PNG invoices, extracts their data with AWS Textract and generates JSON files. It also opens the browser and automatically fills in the fields of the SAR validation form.",
+    },
+    highlights: {
+      es: ["Carga JPG / PNG", "Extracción con Textract", "Exportación JSON", "Autocompletado del formulario SAR"],
+      en: ["JPG / PNG upload", "Textract extraction", "JSON export", "SAR form autofill"],
+    },
+    stack: ["AWS Textract", "JSON"], // TODO(oscar): lenguaje y herramienta de automatización.
+    links: {},
+    featured: true,
+  },
   {
     slug: "alma-de-roseth",
     title: "Alma de Roseth",
@@ -39,61 +84,59 @@ export const projects: Project[] = [
       en: "Website · Handmade jewelry",
     },
     summary: {
-      es: "Sitio web para una marca de bisutería artesanal, pensado para mostrar sus piezas con cuidado y facilitar el contacto con sus clientes.",
-      en: "Website for a handmade jewelry brand, designed to showcase its pieces with care and make it easy for customers to get in touch.",
+      es: "Página web para un emprendimiento hondureño de bisutería artesanal que presenta sus aretes, pulseras, collares y argollas.",
+      en: "Website for a Honduran handmade jewelry business, showcasing its earrings, bracelets, necklaces and hoops.",
+    },
+    highlights: {
+      es: ["Aretes", "Pulseras", "Collares", "Argollas"],
+      en: ["Earrings", "Bracelets", "Necklaces", "Hoops"],
     },
     stack: [], // TODO(oscar): tecnologías usadas.
-    links: {}, // TODO(oscar): { live: "https://..." }
-    featured: true,
-  },
-  {
-    slug: "llc-academy",
-    title: "LLC Academy",
-    kind: "web",
-    category: {
-      es: "Sitio web · Academia",
-      en: "Website · Academy",
-    },
-    summary: {
-      es: "Sitio web para una academia: presenta su propuesta educativa y reúne la información que necesitan los futuros estudiantes.",
-      en: "Website for an academy: it presents its educational offer and gathers the information prospective students need.",
-    },
-    stack: [], // TODO(oscar): tecnologías usadas.
-    links: {},
+    links: { live: "https://almaderoseth.com/" },
     featured: true,
   },
   {
     slug: "alma-de-roseth-app",
-    title: "Alma de Roseth App",
+    title: "Alma de Roseth App Móvil",
     kind: "mobile",
     category: {
-      es: "App Android · Inventario y ventas",
-      en: "Android app · Inventory & sales",
+      es: "App Android · Inventario",
+      en: "Android app · Inventory",
     },
     summary: {
-      es: "Aplicación Android para gestionar el inventario y registrar las ventas de Alma de Roseth desde el teléfono.",
-      en: "Android app to manage inventory and record sales for Alma de Roseth right from the phone.",
+      es: "Aplicación móvil Android para administrar el inventario de productos de bisutería artesanal.",
+      en: "Android mobile app to manage the inventory of handmade jewelry products.",
     },
-    stack: ["Android"], // TODO(oscar): lenguaje (Kotlin / Java), base de datos, etc.
+    highlights: {
+      es: ["Inventario", "Productos", "Base de datos local"],
+      en: ["Inventory", "Products", "Local database"],
+    },
+    stack: ["Android Studio", "Java", "XML", "SQLite"],
     links: {},
     featured: true,
   },
   {
-    slug: "la-lupe",
-    title: "La LUPE",
+    slug: "rentacar",
+    title: "RentaCar",
     kind: "system",
     category: {
-      es: "Sistema administrativo",
-      en: "Admin system",
+      es: "Sistema web · Alquiler de vehículos",
+      en: "Web system · Car rental",
     },
     summary: {
-      es: "Sistema administrativo desarrollado con Laravel para organizar la operación interna del negocio desde un solo lugar.",
-      en: "Admin system built with Laravel to organize the business's internal operations from a single place.",
+      es: "Sistema web para gestionar alquileres de vehículos, oficinas, flotas, clientes, contratos, disponibilidad, devoluciones y recargos por retrasos.",
+      en: "Web system to manage vehicle rentals, offices, fleets, customers, contracts, availability, returns and late-return fees.",
     },
-    stack: ["Laravel", "PHP"],
+    highlights: {
+      es: ["Flotas y oficinas", "Contratos", "Disponibilidad", "Devoluciones y recargos"],
+      en: ["Fleets & offices", "Contracts", "Availability", "Returns & late fees"],
+    },
+    stack: ["Laravel", "PHP 8.3+", "Composer", "MySQL 8+", "Node.js", "NPM"],
     links: {},
     featured: true,
   },
 ];
 
 export const featuredProjects = projects.filter((project) => project.featured);
+export const primaryProject = featuredProjects.find((project) => project.primary) ?? featuredProjects[0];
+export const secondaryProjects = featuredProjects.filter((project) => project !== primaryProject);

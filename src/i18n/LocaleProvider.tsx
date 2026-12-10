@@ -15,7 +15,8 @@ function readLocale(): Locale {
   } catch {
     // localStorage can be unavailable (private mode, blocked cookies).
   }
-  return window.navigator.language?.toLowerCase().startsWith("en") ? "en" : defaultLocale;
+  // Spanish is always the default; English only when the visitor chooses it.
+  return defaultLocale;
 }
 
 function subscribe(onChange: () => void) {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { locales } from "@/i18n/config";
+import { defaultLocale, locales } from "@/i18n/config";
 import { dictionaries } from "@/i18n/dictionaries";
-import { featuredProjects, projects } from "@/content/projects";
+import { featuredProjects, primaryProject, projects, secondaryProjects } from "@/content/projects";
 import { processSteps, services } from "@/content/services";
 import { skillGroups } from "@/content/skills";
 import { site } from "@/content/site";
@@ -69,13 +69,24 @@ describe("projects", () => {
     }
   });
 
-  it("include the four initial projects as featured", () => {
+  it("include the real projects in order, with Tesorería IHER as the main one", () => {
     expect(featuredProjects.map((project) => project.title)).toEqual([
+      "Tesorería IHER",
+      "Digitalización SAR",
       "Alma de Roseth",
-      "LLC Academy",
-      "Alma de Roseth App",
-      "La LUPE",
+      "Alma de Roseth App Móvil",
+      "RentaCar",
     ]);
+    expect(primaryProject.slug).toBe("tesoreria-iher");
+    expect(projects.filter((project) => project.primary)).toHaveLength(1);
+    expect(secondaryProjects).not.toContain(primaryProject);
+  });
+
+  it("list highlights in every language with the same count", () => {
+    for (const project of projects) {
+      expectLocalized(project.highlights, `${project.slug}.highlights`);
+      expect(project.highlights.en).toHaveLength(project.highlights.es.length);
+    }
   });
 });
 
@@ -101,6 +112,25 @@ describe("site", () => {
   it("has a valid email shape and URL", () => {
     expect(site.email).toMatch(/^[^\s@]+@[^\s@]+\.[^\s@]+$/);
     expect(() => new URL(site.url)).not.toThrow();
+  });
+
+  it("spells the name without an accent on Oscar", () => {
+    expect(site.name).toBe("Oscar Girón");
+    expect(site.firstName).toBe("Oscar");
+  });
+
+  it("translates every interest", () => {
+    for (const interest of site.interests) {
+      expectLocalized(interest.label, `interest.${interest.id}.label`);
+      expectLocalized(interest.note, `interest.${interest.id}.note`);
+    }
+  });
+});
+
+describe("default language", () => {
+  it("is Spanish and has no leftover accented Óscar", () => {
+    expect(defaultLocale).toBe("es");
+    for (const locale of locales) expect(JSON.stringify(dictionaries[locale])).not.toContain("Óscar");
   });
 });
 

@@ -1,27 +1,28 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Archivo, Big_Shoulders, Caveat, Geist_Mono } from "next/font/google";
 import { site } from "@/content/site";
 import { dictionaries } from "@/i18n/dictionaries";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
 import "./globals.css";
 
-const display = Bricolage_Grotesque({
+const display = Big_Shoulders({
   subsets: ["latin"],
-  variable: "--font-bricolage",
-  axes: ["opsz", "wdth"],
+  variable: "--font-shoulders",
+  axes: ["opsz"],
+  display: "swap",
+  // Next.js has no metric overrides for this family; skip the generated fallback.
+  adjustFontFallback: false,
+});
+
+const sans = Archivo({
+  subsets: ["latin"],
+  variable: "--font-archivo",
+  axes: ["wdth"],
   display: "swap",
 });
 
-const sans = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const hand = Caveat({ subsets: ["latin"], variable: "--font-caveat", display: "swap" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
-
-const serif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument",
-  display: "swap",
-});
 
 const { meta } = dictionaries.es;
 
@@ -46,8 +47,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#111211",
-  colorScheme: "dark",
+  themeColor: "#141414",
 };
 
 /** Runs before paint: enables intro animations only when motion is allowed. */
@@ -58,12 +58,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html
       lang="es"
       suppressHydrationWarning
-      className={`${display.variable} ${sans.variable} ${mono.variable} ${serif.variable}`}
+      className={`${display.variable} ${sans.variable} ${hand.variable} ${mono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: motionScript }} />
       </head>
-      <body className="bg-bg text-ink">
+      <body>
         <LocaleProvider>{children}</LocaleProvider>
         <div className="grain" aria-hidden="true" />
       </body>

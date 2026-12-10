@@ -1,7 +1,11 @@
 import { parseRich } from "@/lib/rich";
 
-/** Renders text where *asterisks* mark words set in serif italic. */
-export function Rich({ text, emClassName = "em-serif" }: { text: string; emClassName?: string }) {
+/**
+ * Renders text where *asterisks* mark emphasised words. By default they use `.accent`,
+ * which adapts to the section theme (yellow marker on ivory, yellow text on black,
+ * outlined letters on yellow).
+ */
+export function Rich({ text, emClassName = "accent" }: { text: string; emClassName?: string }) {
   return (
     <>
       {parseRich(text).map((segment, index) =>
